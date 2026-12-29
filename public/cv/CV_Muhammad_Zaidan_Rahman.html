@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Muhammad Zaidan Rahman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0c1f34;
+      --navy-rule: #233c57;
+      --green: #16a34a;
+      --green-bright: #22c55e;
+      --mint: #34d399;
+      --ink: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --rule: #cbd5e1;
+      --sidebar-text: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    html, body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #e2e8f0;
+      color: var(--body);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Toolbar khusus layar (otomatis hilang saat Print / Save as PDF) */
+    .toolbar {
+      max-width: 210mm;
+      margin: 16px auto 12px;
+      padding: 10px 16px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .toolbar code {
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #34d399;
+      font-size: 12px;
+    }
+
+    .btn-print {
+      background: var(--green);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-print:hover {
+      background: #15803d;
+    }
+
+    /* Halaman A4 tepat 1 lembar */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto 24px;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 65mm 1fr;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+    }
+
+    /* ==================== SIDEBAR KIRI ==================== */
+    .sidebar {
+      background: var(--navy);
+      color: var(--sidebar-text);
+      padding: 9mm 6.5mm 8mm 7mm;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5mm;
+    }
+
+    .photo-wrap {
+      width: 31mm;
+      height: 36mm;
+      margin: 0 auto 1.5mm;
+      border-radius: 10px;
+      border: 2.5px solid var(--green-bright);
+      background: #17324f;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .photo-fallback {
+      padding: 8px;
+      font-size: 8pt;
+      line-height: 1.35;
+      color: #93c5fd;
+      display: none;
+    }
+
+    .photo-wrap.no-img img {
+      display: none;
+    }
+
+    .photo-wrap.no-img .photo-fallback {
+      display: block;
+    }
+
+    .side-section h2 {
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      text-transform: uppercase;
+      padding-bottom: 1.5mm;
+      margin-bottom: 2.5mm;
+      border-bottom: 1px solid var(--navy-rule);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 2.2mm;
+      font-size: 7.7pt;
+      line-height: 1.35;
+      color: var(--sidebar-text);
+      word-break: break-word;
+    }
+
+    .contact-list svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      margin-top: 1.5px;
+      stroke: var(--mint);
+    }
+
+    .skill-group {
+      margin-bottom: 2.6mm;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group h3 {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--mint);
+      margin-bottom: 0.8mm;
+    }
+
+    .skill-group p {
+      font-size: 7.7pt;
+      line-height: 1.4;
+      color: var(--sidebar-text);
+    }
+
+    .side-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.9mm;
+    }
+
+    .side-bullets li {
+      font-size: 7.7pt;
+      line-height: 1.35;
+      padding-left: 3.4mm;
+      position: relative;
+      color: var(--sidebar-text);
+    }
+
+    .side-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--mint);
+      font-weight: 800;
+    }
+
+    /* ==================== KONTEN KANAN ==================== */
+    .main {
+      padding: 8.5mm 9.5mm 7mm 9.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3.4mm;
+    }
+
+    .header {
+      padding-bottom: 2.5mm;
+      border-bottom: 2px solid var(--green);
+    }
+
+    .header h1 {
+      font-size: 18.5pt;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 1.2mm;
+    }
+
+    .header .subtitle {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .main-section h2 {
+      font-size: 9.2pt;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-transform: uppercase;
+      padding-bottom: 1mm;
+      margin-bottom: 2mm;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .summary {
+      font-size: 7.8pt;
+      line-height: 1.44;
+      text-align: justify;
+      color: var(--body);
+    }
+
+    .entry {
+      margin-bottom: 2.3mm;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-size: 8.3pt;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.28;
+    }
+
+    .entry-date {
+      font-size: 7.5pt;
+      font-style: italic;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-meta {
+      font-size: 7.6pt;
+      font-weight: 600;
+      color: var(--green);
+      margin-top: 0.4mm;
+      margin-bottom: 0.9mm;
+      line-height: 1.25;
+    }
+
+    .bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9mm;
+    }
+
+    .bullets li {
+      font-size: 7.7pt;
+      line-height: 1.38;
+      padding-left: 3.4mm;
+      position: relative;
+      color: var(--body);
+    }
+
+    .bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .bullets li strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .edu-title {
+      font-size: 8.4pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.7mm;
+    }
+
+    .edu-sub {
+      font-size: 7.9pt;
+      color: var(--body);
+    }
+
+    .edu-sub .gpa {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div>
+      <strong>Mode Edit HTML CV:</strong> Letakkan foto profil bernama <code>photo.jpg</code> di folder <code>docs/</code> (atau ganti atribut <code>src</code>), lalu klik tombol kanan untuk ekspor PDF A4 (centang <em>Background graphics</em>).
+    </div>
+    <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="page">
+    <!-- ==================== SIDEBAR KIRI ==================== -->
+    <aside class="sidebar">
+      <div class="photo-wrap" id="photoWrap">
+        <img
+          src="photo.jpg"
+          alt="Foto Profil Muhammad Zaidan Rahman"
+          onerror="document.getElementById('photoWrap').classList.add('no-img')"
+        />
+        <div class="photo-fallback">
+          <strong>Foto Profil</strong><br />
+          Taruh file <code>photo.jpg</code> di folder <code>docs/</code>
+        </div>
+      </div>
+
+      <section class="side-section">
+        <h2>Kontak</h2>
+        <ul class="contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>0813-2180-3535</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>muh.zaidan.rahman@gmail.com</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Bandung, Jawa Barat</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>linkedin.com/in/muhammad-zaidan-rahman-upi</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>github.com/Muzaaja</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="side-section">
+        <h2>Keahlian Teknis</h2>
+        <div class="skill-group">
+          <h3>Full-Stack &amp; Web</h3>
+          <p>PHP (Laravel), HTML5, CSS3, JavaScript (dasar/web), MySQL</p>
+        </div>
+        <div class="skill-group">
+          <h3>Bahasa Pemrograman &amp; AI</h3>
+          <p>Python, Eksplorasi Agentic AI &amp; Machine Learning, AI/LLM Web Integration</p>
+        </div>
+        <div class="skill-group">
+          <h3>Desain Produk &amp; UI/UX</h3>
+          <p>Figma, Wireframing, Prototyping, User Flow</p>
+        </div>
+        <div class="skill-group">
+          <h3>Kolaborasi &amp; Workflow</h3>
+          <p>Git &amp; GitHub, Perencanaan Alur Sistem</p>
+        </div>
+      </section>
+
+      <section class="side-section">
+        <h2>Kompetensi Inti</h2>
+        <ul class="side-bullets">
+          <li>Technical Team Leadership &amp; Delegation</li>
+          <li>Stakeholder &amp; Client Negotiation</li>
+          <li>Cross-Functional Team Communication</li>
+          <li>Analytical Problem Solving</li>
+          <li>Project &amp; Timeline Coordination</li>
+          <li>UI/UX-to-Code Bridging</li>
+        </ul>
+      </section>
+
+      <section class="side-section">
+        <h2>Bahasa</h2>
+        <ul class="side-bullets">
+          <li>Bahasa Indonesia</li>
+          <li>Bahasa Inggris</li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- ==================== KONTEN KANAN ==================== -->
+    <div class="main">
+      <header class="header">
+        <h1>MUHAMMAD ZAIDAN RAHMAN</h1>
+        <div class="subtitle">Software Engineering Student | Technical Coordinator, Full-Stack Web &amp; UI/UX</div>
+      </header>
+
+      <section class="main-section">
+        <h2>Ringkasan Profil</h2>
+        <p class="summary">
+          Mahasiswa semester 5 Rekayasa Perangkat Lunak Universitas Pendidikan Indonesia dengan minat kuat di bidang Software Development, khususnya pengembangan aplikasi web full-stack, koordinasi teknis tim, serta eksplorasi Agentic AI dan Machine Learning. Terbiasa mengambil peran sebagai koordinator proyek sekaligus terlibat langsung dalam perancangan UI/UX (Figma) hingga implementasi aplikasi web menggunakan PHP (Laravel), HTML/CSS, dan Python. Berorientasi pada alur kerja yang terstruktur untuk menerjemahkan kebutuhan sistem menjadi produk web yang fungsional dan mudah digunakan.
+        </p>
+      </section>
+
+      <section class="main-section">
+        <h2>Pengalaman Proyek &amp; Pengembangan Web</h2>
+
+        <article class="entry">
+          <div class="entry-title">RUCA — Aplikasi Web Chatbot AI Reflektif</div>
+          <div class="entry-meta">Team Lead, Full-Stack Developer &amp; UI/UX | Python, HTML/CSS, Figma, AI/LLM Integration</div>
+          <ul class="bullets">
+            <li>Mengoordinasikan alur kerja tim sekaligus menangani perancangan antarmuka (Figma) dan implementasi <strong>full-stack aplikasi web chatbot AI</strong> untuk ruang konsultasi reflektif.</li>
+            <li>Mengintegrasikan logika pemrosesan percakapan AI ke antarmuka web agar alur interaksi pengguna berjalan responsif dan terstruktur.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-title">Zenith — Aplikasi Web Manajemen Keuangan</div>
+          <div class="entry-meta">Team Lead, Full-Stack Developer &amp; UI/UX | PHP (Laravel), HTML/CSS, Figma</div>
+          <ul class="bullets">
+            <li>Memimpin koordinasi teknis tim, pemetaan kebutuhan fitur, serta perancangan antarmuka aplikasi pencatatan dan pemantauan arus kas pribadi.</li>
+            <li>Berkontribusi pada implementasi full-stack berbasis <strong>Laravel</strong> untuk membangun alur pencatatan transaksi dan ringkasan keuangan yang rapi.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-title">Share Story Make Memories (SSMM) — Website Blog Pribadi (Proyek Klien Dosen / Komersial)</div>
+          <div class="entry-meta">Web Developer &amp; Coordinator | PHP (Laravel), HTML/CSS, Figma</div>
+          <ul class="bullets">
+            <li>Berkolaborasi langsung dengan klien dosen untuk menerjemahkan kebutuhan publikasi konten ke dalam website blog pribadi siap pakai secara komersial.</li>
+            <li>Menangani penyesuaian desain antarmuka, pengelolaan struktur halaman, dan koordinasi revisi hingga tahap serah terima proyek.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-title">Wastrakarya — Aplikasi Web Edukasi Membatik</div>
+          <div class="entry-meta">Team Lead &amp; UI/UX Designer | Figma, Information Architecture, Prototyping</div>
+          <ul class="bullets">
+            <li>Memimpin arah pengembangan konsep tim serta bertanggung jawab penuh pada perancangan arsitektur informasi, wireframe, dan prototipe antarmuka (UI/UX) untuk modul edukasi budaya membatik.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-title">Proyek Akademik &amp; Kolaborasi Tim</div>
+          <div class="entry-meta">Coordinator, Web Developer &amp; UI/UX | PHP (Laravel), HTML/CSS, Figma</div>
+          <ul class="bullets">
+            <li>Berkontribusi dalam perencanaan tim dan pengembangan aplikasi web skala perkuliahan serta proyek kolaboratif: <strong>SAGU</strong> (platform web generator media pembelajaran PAUD), <strong>Khaslana</strong> (aplikasi web dukungan UMKM), <strong>Zawjan</strong> (platform web perjodohan syariah), <strong>Rentalin</strong> (sistem sewa-menyewa barang), dan <strong>Digimap</strong> (denah digital interaktif).</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="main-section">
+        <h2>Pengalaman Kepemimpinan &amp; Organisasi</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Ketua Pelaksana — Kunjungan Industri (IndigoHub Telkom CorpU)</div>
+            <div class="entry-date">Juli 2025</div>
+          </div>
+          <ul class="bullets">
+            <li>Memimpin koordinasi lintas divisi, penyusunan agenda teknis, serta komunikasi eksternal bersama mitra <strong>IndigoHub Telkom CorpU</strong> hingga kegiatan kunjungan industri mahasiswa RPL terlaksana sesuai rencana.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Staf Departemen PSDO — HIMARPL Kabinet Devoria</div>
+            <div class="entry-date">2025</div>
+          </div>
+          <ul class="bullets">
+            <li>Merancang dan menjalankan <strong>program kaderisasi mahasiswa baru</strong> serta pendampingan evaluasi kapasitas internal pengurus himpunan.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Kepemimpinan Divisi &amp; Kepanitiaan Pilihan</div>
+            <div class="entry-date">2024 – 2025</div>
+          </div>
+          <ul class="bullets">
+            <li><strong>Ketua Divisi Media Visual — FUNMATCH</strong> (Nov 2025) &amp; <strong>Dies Natalis RPL</strong> (Jun 2025): Mengarahkan sistem desain publikasi, komunikasi visual, dan konsistensi identitas acara.</li>
+            <li><strong>Ketua Divisi Logistik — RPL Goes To School</strong> (Sep 2025): Mengelola kebutuhan operasional dan koordinasi teknis lapangan bersama mitra <strong>SMKN 13 Bandung</strong> dan <strong>SMK Assalaam Bandung</strong>.</li>
+            <li><strong>Peran Tambahan:</strong> Ketua Divisi Acara — Malam Keakraban (Apr 2025), Koordinator Publikasi &amp; Dokumentasi — Studi Banding (Mei 2025), dan Mentor Orientasi Mahasiswa Baru (Okt 2025).</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="main-section">
+        <h2>Pendidikan</h2>
+        <div class="edu-title">Universitas Pendidikan Indonesia (UPI) — Kampus Cibiru, Bandung</div>
+        <div class="edu-sub">S1 Rekayasa Perangkat Lunak | <span class="gpa">IPK: 3,87 / 4,00</span> | 2024 – Sekarang (Perkiraan Lulus: 2027)</div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

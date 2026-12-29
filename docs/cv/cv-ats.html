@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV ATS — Muhammad Zaidan Rahman</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --blue: #2b6cb0;
+      --ink: #111827;
+      --body: #1f2937;
+      --muted: #4b5563;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      background: #e5e7eb;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Floating toolbar (hidden on print) */
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+
+    .toolbar button {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .toolbar button:hover {
+      background: #1e4e8c;
+    }
+
+    /* Natural A4 Docs-style Canvas (flows to next page if content exceeds 1 page) */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      height: auto;
+      background: #ffffff;
+      padding: 15mm 16mm;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    [contenteditable="true"]:hover {
+      outline: 1px dashed rgba(43, 108, 176, 0.45);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 1.5px solid var(--blue);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= HEADER ================= */
+    .header {
+      margin-bottom: 2px;
+    }
+
+    .name {
+      font-size: 19pt;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .headline {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .contact-line {
+      font-size: 8.6pt;
+      color: var(--body);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .contact-line a {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    /* ================= SECTION HEADINGS (DOUBLE BLUE RULES) ================= */
+    .section-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-top: 1.2px solid var(--blue);
+      border-bottom: 1.2px solid var(--blue);
+      padding: 2.5px 0;
+      margin-bottom: 5px;
+    }
+
+    /* ================= SUMMARY ================= */
+    .summary-text {
+      font-size: 9.5pt;
+      line-height: 1.48;
+      color: var(--body);
+      text-align: justify;
+    }
+
+    /* ================= AREAS OF EXPERTISE (3-COL BULLET GRID) ================= */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 14px;
+      row-gap: 4px;
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    .expertise-grid li {
+      font-size: 9.2pt;
+      color: var(--body);
+      line-height: 1.4;
+      padding-left: 11px;
+      position: relative;
+    }
+
+    .expertise-grid li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .tech-stack-line {
+      font-size: 9.2pt;
+      color: var(--body);
+      line-height: 1.45;
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .tech-stack-line strong {
+      color: var(--ink);
+    }
+
+    /* ================= EXPERIENCE & PROJECTS ================= */
+    .entry {
+      margin-bottom: 9px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .entry-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .entry-right {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-sub {
+      font-size: 8.8pt;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 1.5px;
+      line-height: 1.3;
+    }
+
+    .bullets {
+      padding-left: 16px;
+      margin-top: 3px;
+      font-size: 9.3pt;
+      line-height: 1.45;
+      color: var(--body);
+    }
+
+    .bullets li {
+      margin-bottom: 2.5px;
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ================= EDUCATION ================= */
+    .edu-line {
+      font-size: 9.3pt;
+      color: var(--body);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= PRINT / PDF (MULTI-PAGE DOCS FLOW) ================= */
+    @page {
+      size: A4 portrait;
+      margin: 15mm 16mm;
+    }
+
+    @media print {
+      html, body {
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .page {
+        width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+
+      h2.section-title {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      [contenteditable="true"]:hover,
+      [contenteditable="true"]:focus {
+        outline: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span>Klik teks mana saja untuk edit langsung</span>
+    <button type="button" onclick="window.print()">Save as PDF</button>
+  </div>
+
+  <main class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <h1 class="name" contenteditable="true">MUHAMMAD ZAIDAN RAHMAN</h1>
+      <p class="headline" contenteditable="true">SOFTWARE ENGINEERING STUDENT | TECHNICAL COORDINATOR, FULL-STACK WEB &amp; UI/UX</p>
+      <p class="contact-line" contenteditable="true">
+        Bandung, Jawa Barat &nbsp;|&nbsp;
+        <a href="mailto:muh.zaidan.rahman@gmail.com">muh.zaidan.rahman@gmail.com</a> &nbsp;|&nbsp;
+        <span class="tabular">0813-2180-3535</span> &nbsp;|&nbsp;
+        <a href="https://linkedin.com/in/muhammad-zaidan-rahman-upi">linkedin.com/in/muhammad-zaidan-rahman-upi</a> &nbsp;|&nbsp;
+        <a href="https://github.com/Muzaaja">github.com/Muzaaja</a>
+      </p>
+    </header>
+
+    <!-- RINGKASAN PROFIL -->
+    <section>
+      <h2 class="section-title" contenteditable="true">RINGKASAN PROFIL</h2>
+      <p class="summary-text" contenteditable="true">
+        Mahasiswa semester 5 Rekayasa Perangkat Lunak Universitas Pendidikan Indonesia dengan minat kuat di bidang Software Development, khususnya pengembangan aplikasi web full-stack, koordinasi teknis tim, serta eksplorasi Agentic AI dan Machine Learning. Terbiasa mengambil peran sebagai koordinator proyek sekaligus terlibat langsung dalam perancangan UI/UX (Figma) hingga implementasi aplikasi web menggunakan PHP (Laravel), HTML/CSS, dan Python. Berorientasi pada alur kerja yang terstruktur untuk menerjemahkan kebutuhan sistem menjadi produk web yang fungsional dan mudah digunakan.
+      </p>
+    </section>
+
+    <!-- KEAHLIAN & KOMPETENSI -->
+    <section>
+      <h2 class="section-title" contenteditable="true">KEAHLIAN &amp; KOMPETENSI</h2>
+      <ul class="expertise-grid" contenteditable="true">
+        <li>Full-Stack Web (PHP / Laravel)</li>
+        <li>Technical Team Leadership</li>
+        <li>UI/UX Design &amp; Prototyping (Figma)</li>
+        <li>HTML5, CSS3 &amp; JavaScript</li>
+        <li>Stakeholder &amp; Client Negotiation</li>
+        <li>Analytical Problem Solving</li>
+        <li>Python &amp; AI/LLM Integration</li>
+        <li>Project &amp; Timeline Coordination</li>
+        <li>Cross-Functional Communication</li>
+      </ul>
+      <p class="tech-stack-line" contenteditable="true">
+        <strong>Tools &amp; Database:</strong> MySQL, Git &amp; GitHub, Wireframing, User Flow, Perencanaan Alur Sistem &nbsp;|&nbsp; <strong>Bahasa:</strong> Bahasa Indonesia, Bahasa Inggris
+      </p>
+    </section>
+
+    <!-- PENGALAMAN PROYEK & PENGEMBANGAN WEB -->
+    <section>
+      <h2 class="section-title" contenteditable="true">PENGALAMAN PROYEK &amp; PENGEMBANGAN WEB</h2>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title" contenteditable="true">RUCA — Aplikasi Web Chatbot AI Reflektif</h3>
+          <span class="entry-right" contenteditable="true">Team Lead, Full-Stack Developer &amp; UI/UX</span>
+        </div>
+        <p class="entry-sub" contenteditable="true">Python, HTML/CSS, Figma, AI/LLM Integration</p>
+        <ul class="bullets" contenteditable="true">
+          <li>Mengoordinasikan alur kerja tim sekaligus menangani perancangan antarmuka (Figma) dan implementasi full-stack aplikasi web chatbot AI untuk ruang konsultasi reflektif.</li>
+          <li>Mengintegrasikan logika pemrosesan percakapan AI ke antarmuka web agar alur interaksi pengguna berjalan responsif dan terstruktur.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title" contenteditable="true">Zenith — Aplikasi Web Manajemen Keuangan</h3>
+          <span class="entry-right" contenteditable="true">Team Lead, Full-Stack Developer &amp; UI/UX</span>
+        </div>
+        <p class="entry-sub" contenteditable="true">PHP (Laravel), HTML/CSS, Figma</p>
+        <ul class="bullets" contenteditable="true">
+          <li>Memimpin koordinasi teknis tim, pemetaan kebutuhan fitur, serta perancangan antarmuka aplikasi pencatatan dan pemantauan arus kas pribadi.</li>
+          <li>Berkontribusi pada implementasi full-stack berbasis Laravel untuk membangun alur pencatatan transaksi dan ringkasan keuangan yang rapi.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title" contenteditable="true">Share Story Make Memories (SSMM) — Website Blog Pribadi (Proyek Klien Dosen / Komersial)</h3>
+          <span class="entry-right" contenteditable="true">Web Developer &amp; Coordinator</span>
+        </div>
+        <p class="entry-sub" contenteditable="true">PHP (Laravel), HTML/CSS, Figma</p>
+        <ul class="bullets" contenteditable="true">
+          <li>Berkolaborasi langsung dengan klien dosen untuk menerjemahkan kebutuhan publikasi konten ke dalam website blog pribadi siap pakai secara komersial.</li>
+          <li>Menangani penyesuaian desain antarmuka, pengelolaan struktur halaman, dan koordinasi revisi hingga tahap serah terima proyek.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title" contenteditable="true">Wastrakarya — Aplikasi Web Edukasi Membatik</h3>
+          <span class="entry-right" contenteditable="true">Team Lead &amp; UI/UX Designer</span>
+        </div>
+        <p class="entry-sub" contenteditable="true">Figma, Information Architecture, Prototyping</p>
+        <ul class="bullets" contenteditable="true">
+          <li>Memimpin arah pengembangan konsep tim serta bertanggung jawab penuh pada perancangan arsitektur informasi, wireframe, dan prototipe antarmuka (UI/UX) untuk modul edukasi budaya membatik.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title" contenteditable="true">Proyek Akademik &amp; Kolaborasi Tim</h3>
+          <span class="entry-right" contenteditable="true">Coordinator, Web Developer &amp; UI/UX</span>
+        </div>
+        <p class="entry-sub" contenteditable="true">PHP (Laravel), HTML/CSS, Figma</p>
+        <ul class="bullets" contenteditable="true">
+          <li>Berkontribusi dalam perencanaan tim dan pengembangan aplikasi web skala perkuliahan serta proyek kolaboratif: <strong>SAGU</strong> (platform web generator media pembelajaran PAUD), <strong>Khaslana</strong> (aplikasi web dukungan UMKM), <strong>Zawjan</strong> (platform web perjodohan syariah), <strong>Rentalin</strong> (sistem sewa-menyewa barang), dan <strong>Digimap</strong> (denah digital interaktif).</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- PENGALAMAN KEPEMIMPINAN & ORGANISASI -->
+    <section>
+      <h2 class="section-title" contenteditable="true">PENGALAMAN KEPEMIMPINAN &amp; ORGANISASI</h2>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title" contenteditable="true">Ketua Pelaksana — Kunjungan Industri (IndigoHub Telkom CorpU)</h3>
+          <span class="entry-right" contenteditable="true">Juli 2025</span>
+        </div>
+        <ul class="bullets" contenteditable="true">
+          <li>Memimpin koordinasi lintas divisi, penyusunan agenda teknis, serta komunikasi eksternal bersama mitra IndigoHub Telkom CorpU hingga kegiatan kunjungan industri mahasiswa RPL terlaksana sesuai rencana.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title" contenteditable="true">Staf Departemen Pengembangan Sumber Daya Organisasi (PSDO) — HIMARPL Kabinet Devoria</h3>
+          <span class="entry-right" contenteditable="true">2025</span>
+        </div>
+        <ul class="bullets" contenteditable="true">
+          <li>Merancang dan menjalankan program kaderisasi mahasiswa baru serta pendampingan evaluasi kapasitas internal pengurus himpunan.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title" contenteditable="true">Kepemimpinan Divisi &amp; Kepanitiaan Pilihan</h3>
+          <span class="entry-right" contenteditable="true">2024 – 2025</span>
+        </div>
+        <ul class="bullets" contenteditable="true">
+          <li><strong>Ketua Divisi Media Visual — FUNMATCH</strong> (Nov 2025) &amp; <strong>Dies Natalis RPL</strong> (Jun 2025): Mengarahkan sistem desain publikasi, komunikasi visual, dan konsistensi identitas acara.</li>
+          <li><strong>Ketua Divisi Logistik — RPL Goes To School</strong> (Sep 2025): Mengelola kebutuhan operasional dan koordinasi teknis lapangan bersama mitra SMKN 13 Bandung dan SMK Assalaam Bandung.</li>
+          <li><strong>Peran Tambahan:</strong> Ketua Divisi Acara — Malam Keakraban (Apr 2025), Koordinator Publikasi &amp; Dokumentasi — Studi Banding (Mei 2025), dan Mentor Orientasi Mahasiswa Baru (Okt 2025).</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- PENDIDIKAN -->
+    <section>
+      <h2 class="section-title" contenteditable="true">PENDIDIKAN</h2>
+      <article class="entry">
+        <div class="entry-row">
+          <h3 class="entry-title" contenteditable="true">Universitas Pendidikan Indonesia (UPI) — Kampus Cibiru, Bandung</h3>
+          <span class="entry-right" contenteditable="true">2024 – Sekarang (Est. 2027)</span>
+        </div>
+        <p class="edu-line" contenteditable="true">S1 Rekayasa Perangkat Lunak &nbsp;|&nbsp; <strong>IPK: 3,87 / 4,00</strong></p>
+      </article>
+    </section>
+  </main>
+
+</body>
+</html>

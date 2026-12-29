@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Muhammad Zaidan Rahman</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --navy: #0f172a;
+      --navy-card: #162235;
+      --navy-border: #24344d;
+      --green: #16a34a;
+      --green-soft: #22c55e;
+      --green-light: #4ade80;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --border-light: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #e2e8f0;
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Floating editor toolbar (100% hidden on print) */
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      margin-bottom: 16px;
+      font-size: 12.5px;
+    }
+
+    .toolbar button {
+      background: var(--green-soft);
+      color: #052e16;
+      border: none;
+      padding: 6px 15px;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .toolbar button:hover {
+      background: var(--green-light);
+    }
+
+    /* Exact A4 Paper Canvas (No zoom/transform so PDF text stays 100% vector & editable) */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 31% 69%;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Editable hover/focus cues (screen only) */
+    [contenteditable="true"]:hover {
+      outline: 1px dashed rgba(34, 197, 94, 0.55);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 1.5px solid var(--green-soft);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= LEFT SIDEBAR (DARK NAVY) ================= */
+    .sidebar {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Profile Photo */
+    .photo-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .photo-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 14px;
+      border: 2px solid var(--green-soft);
+      background: var(--navy-card);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 10px;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: none;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+
+    .photo-box:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .sidebar-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .sidebar-section-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .btn-mini {
+      background: #132e26;
+      color: var(--green-light);
+      border: 1px solid #1e4d3d;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 8.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-remove {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+      margin-left: 3px;
+      flex-shrink: 0;
+    }
+
+    .btn-remove:hover {
+      color: #f87171;
+    }
+
+    /* Contact Info — strictly no bullets */
+    .contact-list {
+      list-style: none !important;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+    }
+
+    .contact-item {
+      list-style: none !important;
+      display: flex;
+      align-items: flex-start;
+      gap: 6.5px;
+      font-size: 8pt;
+      color: #cbd5e1;
+      line-height: 1.32;
+      word-break: break-word;
+    }
+
+    .contact-item svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+      color: var(--green-light);
+      margin-top: 1.5px;
+    }
+
+    /* Technical Skills (Clean unboxed typography) */
+    .tech-group {
+      padding: 0 0 5.5px 0;
+      margin-bottom: 5.5px;
+      border-bottom: 1px solid var(--navy-border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .tech-group:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .tech-group-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tech-category {
+      font-size: 7.9pt;
+      font-weight: 700;
+      color: var(--green-light);
+      margin-bottom: 1px;
+    }
+
+    .tech-items {
+      font-size: 7.9pt;
+      color: #e2e8f0;
+      line-height: 1.32;
+    }
+
+    /* Core Competencies */
+    .competency-list {
+      list-style: none !important;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .competency-item {
+      list-style: none !important;
+      font-size: 8pt;
+      color: #e2e8f0;
+      line-height: 1.32;
+      padding-left: 10px;
+      position: relative;
+    }
+
+    .competency-item::before {
+      content: "▪";
+      color: var(--green-light);
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    /* Languages */
+    .lang-list {
+      list-style: none !important;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+    }
+
+    .lang-item {
+      list-style: none !important;
+      font-size: 8pt;
+      color: #e2e8f0;
+      line-height: 1.32;
+      padding-left: 10px;
+      position: relative;
+    }
+
+    .lang-item::before {
+      content: "▪";
+      color: var(--green-light);
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    .main {
+      padding: 8mm 8mm 7mm 8mm;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 6.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Solid-color decorative background (NO alpha/opacity so Chrome keeps 100% vector text in PDF!) */
+    .bg-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .main > *:not(.bg-decor) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .main-header {
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .name {
+      font-size: 17.5pt;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .headline {
+      font-size: 8.6pt;
+      font-weight: 600;
+      color: var(--green);
+      margin-top: 2.5px;
+      line-height: 1.25;
+    }
+
+    .main-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3.5px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .main-section-title {
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .summary-text {
+      font-size: 8pt;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+      text-align: justify;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 4.5px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-size: 8.4pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.22;
+    }
+
+    .entry-date {
+      font-size: 7.7pt;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-meta {
+      font-size: 7.7pt;
+      font-weight: 600;
+      color: var(--green);
+      margin-top: 0.5px;
+      line-height: 1.22;
+    }
+
+    .entry-bullets {
+      padding-left: 12px;
+      margin-top: 1.5px;
+      font-size: 7.85pt;
+      line-height: 1.31;
+      color: var(--ink-secondary);
+    }
+
+    .entry-bullets li {
+      margin-bottom: 1px;
+    }
+
+    .entry-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-bullets strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Education */
+    .edu-school {
+      font-size: 8.4pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .edu-details {
+      font-size: 7.9pt;
+      color: var(--ink-secondary);
+      margin-top: 1.5px;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edu-details strong {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Add section bar (hidden on print) */
+    .add-section-bar {
+      margin-top: auto;
+      padding-top: 5px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-add-main {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 8pt;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= PRINT / PDF RULES ================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .toolbar,
+      .btn-mini,
+      .btn-remove,
+      .add-section-bar,
+      .photo-overlay,
+      .photo-wrapper.no-photo {
+        display: none !important;
+      }
+
+      .page {
+        width: 100% !important;
+        height: 296mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .main {
+        overflow: visible !important;
+      }
+
+      [contenteditable="true"]:hover,
+      [contenteditable="true"]:focus {
+        outline: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span>Klik teks untuk edit langsung • Klik foto untuk upload</span>
+    <button type="button" onclick="window.print()">Save as PDF</button>
+  </div>
+
+  <div class="page">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <!-- PROFILE PHOTO -->
+      <div class="photo-wrapper no-photo" id="photoWrapper">
+        <div class="photo-box" onclick="document.getElementById('photoInput').click()" title="Klik untuk memilih foto">
+          <span id="photoPlaceholder">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:block;margin:0 auto 3px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Upload Foto
+          </span>
+          <img id="photoPreview" alt="Foto Profil Muhammad Zaidan Rahman" />
+          <div class="photo-overlay">Ganti Foto</div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" style="display: none" />
+      </div>
+
+      <!-- KONTAK -->
+      <section>
+        <div class="sidebar-section-header">
+          <h2 class="sidebar-section-title" contenteditable="true">Kontak</h2>
+        </div>
+        <ul class="contact-list">
+          <li class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="tabular" contenteditable="true">0813-2180-3535</span>
+          </li>
+          <li class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span contenteditable="true">muh.zaidan.rahman@gmail.com</span>
+          </li>
+          <li class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span contenteditable="true">Bandung, Jawa Barat</span>
+          </li>
+          <li class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            <span contenteditable="true">linkedin.com/in/muhammad-zaidan-rahman-upi</span>
+          </li>
+          <li class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span contenteditable="true">github.com/Muzaaja</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- KEAHLIAN TEKNIS -->
+      <section>
+        <div class="sidebar-section-header">
+          <h2 class="sidebar-section-title" contenteditable="true">Keahlian Teknis</h2>
+          <button type="button" class="btn-mini" onclick="addTechSkill()">+ Skill</button>
+        </div>
+        <div id="techSkillsList">
+          <div class="tech-group">
+            <div class="tech-group-content">
+              <div class="tech-category" contenteditable="true">Full-Stack &amp; Web</div>
+              <div class="tech-items" contenteditable="true">PHP (Laravel), HTML5, CSS3, JavaScript (dasar/web), MySQL</div>
+            </div>
+            <button type="button" class="btn-remove" onclick="this.parentElement.remove()" title="Hapus">×</button>
+          </div>
+          <div class="tech-group">
+            <div class="tech-group-content">
+              <div class="tech-category" contenteditable="true">Bahasa Pemrograman &amp; AI</div>
+              <div class="tech-items" contenteditable="true">Python, Eksplorasi Agentic AI &amp; Machine Learning, AI/LLM Web Integration</div>
+            </div>
+            <button type="button" class="btn-remove" onclick="this.parentElement.remove()" title="Hapus">×</button>
+          </div>
+          <div class="tech-group">
+            <div class="tech-group-content">
+              <div class="tech-category" contenteditable="true">Desain Produk &amp; UI/UX</div>
+              <div class="tech-items" contenteditable="true">Figma, Wireframing, Prototyping, User Flow</div>
+            </div>
+            <button type="button" class="btn-remove" onclick="this.parentElement.remove()" title="Hapus">×</button>
+          </div>
+          <div class="tech-group">
+            <div class="tech-group-content">
+              <div class="tech-category" contenteditable="true">Kolaborasi &amp; Workflow</div>
+              <div class="tech-items" contenteditable="true">Git &amp; GitHub, Perencanaan Alur Sistem</div>
+            </div>
+            <button type="button" class="btn-remove" onclick="this.parentElement.remove()" title="Hapus">×</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KOMPETENSI INTI (SOFT SKILLS) -->
+      <section>
+        <div class="sidebar-section-header">
+          <h2 class="sidebar-section-title" contenteditable="true">Kompetensi Inti</h2>
+        </div>
+        <ul class="competency-list">
+          <li class="competency-item" contenteditable="true">Technical Team Leadership &amp; Delegation</li>
+          <li class="competency-item" contenteditable="true">Stakeholder &amp; Client Negotiation</li>
+          <li class="competency-item" contenteditable="true">Cross-Functional Team Communication</li>
+          <li class="competency-item" contenteditable="true">Analytical Problem Solving</li>
+          <li class="competency-item" contenteditable="true">Project &amp; Timeline Coordination</li>
+          <li class="competency-item" contenteditable="true">UI/UX-to-Code Bridging</li>
+        </ul>
+      </section>
+
+      <!-- BAHASA -->
+      <section>
+        <div class="sidebar-section-header">
+          <h2 class="sidebar-section-title" contenteditable="true">Bahasa</h2>
+        </div>
+        <ul class="lang-list">
+          <li class="lang-item" contenteditable="true">Bahasa Indonesia</li>
+          <li class="lang-item" contenteditable="true">Bahasa Inggris</li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT -->
+    <main class="main" id="mainContent">
+      <!-- Solid pastel vector shapes (zero transparency so PDF stays 100% selectable text, never scanned image) -->
+      <div class="bg-decor" aria-hidden="true">
+        <svg viewBox="0 0 600 900" width="100%" height="100%" preserveAspectRatio="none">
+          <circle cx="555" cy="65" r="155" fill="#f0fdf4" />
+          <path d="M 350 900 Q 455 775 600 735 L 600 900 Z" fill="#f0fdf4" />
+        </svg>
+      </div>
+
+      <header class="main-header">
+        <h1 class="name" contenteditable="true">MUHAMMAD ZAIDAN RAHMAN</h1>
+        <p class="headline" contenteditable="true">Software Engineering Student | Technical Coordinator, Full-Stack Web &amp; UI/UX</p>
+      </header>
+
+      <!-- RINGKASAN PROFIL -->
+      <section class="main-section">
+        <div class="main-section-header">
+          <h2 class="main-section-title" contenteditable="true">Ringkasan Profil</h2>
+        </div>
+        <p class="summary-text" contenteditable="true">
+          Mahasiswa semester 5 Rekayasa Perangkat Lunak Universitas Pendidikan Indonesia dengan minat kuat di bidang Software Development, khususnya pengembangan aplikasi web full-stack, koordinasi teknis tim, serta eksplorasi Agentic AI dan Machine Learning. Terbiasa mengambil peran sebagai koordinator proyek sekaligus terlibat langsung dalam perancangan UI/UX (Figma) hingga implementasi aplikasi web menggunakan PHP (Laravel), HTML/CSS, dan Python. Berorientasi pada alur kerja yang terstruktur untuk menerjemahkan kebutuhan sistem menjadi produk web yang fungsional dan mudah digunakan.
+        </p>
+      </section>
+
+      <!-- PENGALAMAN PROYEK & PENGEMBANGAN WEB -->
+      <section class="main-section">
+        <div class="main-section-header">
+          <h2 class="main-section-title" contenteditable="true">Pengalaman Proyek &amp; Pengembangan Web</h2>
+        </div>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title" contenteditable="true"><strong>RUCA</strong> — Aplikasi Web Chatbot AI Reflektif</h3>
+          </div>
+          <p class="entry-meta" contenteditable="true">Team Lead, Full-Stack Developer &amp; UI/UX | Python, HTML/CSS, Figma, AI/LLM Integration</p>
+          <ul class="entry-bullets" contenteditable="true">
+            <li>Mengoordinasikan alur kerja tim sekaligus menangani perancangan antarmuka (Figma) dan implementasi <strong>full-stack aplikasi web chatbot AI</strong> untuk ruang konsultasi reflektif.</li>
+            <li>Mengintegrasikan logika pemrosesan percakapan AI ke antarmuka web agar alur interaksi pengguna berjalan responsif dan terstruktur.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title" contenteditable="true"><strong>Zenith</strong> — Aplikasi Web Manajemen Keuangan</h3>
+          </div>
+          <p class="entry-meta" contenteditable="true">Team Lead, Full-Stack Developer &amp; UI/UX | PHP (Laravel), HTML/CSS, Figma</p>
+          <ul class="entry-bullets" contenteditable="true">
+            <li>Memimpin koordinasi teknis tim, pemetaan kebutuhan fitur, serta perancangan antarmuka <strong>aplikasi pencatatan dan pemantauan arus kas pribadi</strong>.</li>
+            <li>Berkontribusi pada implementasi full-stack berbasis <strong>Laravel</strong> untuk membangun alur pencatatan transaksi dan ringkasan keuangan yang rapi.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title" contenteditable="true"><strong>Share Story Make Memories (SSMM)</strong> — Website Blog Pribadi (Proyek Klien Dosen / Komersial)</h3>
+          </div>
+          <p class="entry-meta" contenteditable="true">Web Developer &amp; Coordinator | PHP (Laravel), HTML/CSS, Figma</p>
+          <ul class="entry-bullets" contenteditable="true">
+            <li>Berkolaborasi langsung dengan klien dosen untuk menerjemahkan kebutuhan publikasi konten ke dalam <strong>website blog pribadi siap pakai secara komersial</strong>.</li>
+            <li>Menangani penyesuaian desain antarmuka, pengelolaan struktur halaman, dan koordinasi revisi hingga tahap serah terima proyek.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title" contenteditable="true"><strong>Wastrakarya</strong> — Aplikasi Web Edukasi Membatik</h3>
+          </div>
+          <p class="entry-meta" contenteditable="true">Team Lead &amp; UI/UX Designer | Figma, Information Architecture, Prototyping</p>
+          <ul class="entry-bullets" contenteditable="true">
+            <li>Memimpin arah pengembangan konsep tim serta bertanggung jawab penuh pada perancangan <strong>arsitektur informasi, wireframe, dan prototipe antarmuka (UI/UX)</strong> untuk modul edukasi budaya membatik.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title" contenteditable="true"><strong>Proyek Akademik &amp; Kolaborasi Tim</strong></h3>
+          </div>
+          <p class="entry-meta" contenteditable="true">Coordinator, Web Developer &amp; UI/UX | PHP (Laravel), HTML/CSS, Figma</p>
+          <ul class="entry-bullets" contenteditable="true">
+            <li>Berkontribusi dalam perencanaan tim dan pengembangan aplikasi web skala perkuliahan serta proyek kolaboratif: <strong>SAGU</strong> (platform web generator media pembelajaran PAUD), <strong>Khaslana</strong> (aplikasi web dukungan UMKM), <strong>Zawjan</strong> (platform web perjodohan syariah), <strong>Rentalin</strong> (sistem sewa-menyewa barang), dan <strong>Digimap</strong> (denah digital interaktif).</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- PENGALAMAN KEPEMIMPINAN & ORGANISASI -->
+      <section class="main-section">
+        <div class="main-section-header">
+          <h2 class="main-section-title" contenteditable="true">Pengalaman Kepemimpinan &amp; Organisasi</h2>
+        </div>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title" contenteditable="true"><strong>Ketua Pelaksana — Kunjungan Industri (IndigoHub Telkom CorpU)</strong></h3>
+            <span class="entry-date tabular" contenteditable="true">Juli 2025</span>
+          </div>
+          <ul class="entry-bullets" contenteditable="true">
+            <li>Memimpin koordinasi lintas divisi, penyusunan agenda teknis, serta komunikasi eksternal bersama mitra <strong>IndigoHub Telkom CorpU</strong> hingga kegiatan kunjungan industri mahasiswa RPL terlaksana sesuai rencana.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title" contenteditable="true"><strong>Staf Departemen PSDO — HIMARPL Kabinet Devoria</strong></h3>
+            <span class="entry-date tabular" contenteditable="true">2025</span>
+          </div>
+          <ul class="entry-bullets" contenteditable="true">
+            <li>Merancang dan menjalankan <strong>program kaderisasi mahasiswa baru</strong> serta pendampingan evaluasi kapasitas internal pengurus himpunan.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title" contenteditable="true"><strong>Kepemimpinan Divisi &amp; Kepanitiaan Pilihan</strong></h3>
+            <span class="entry-date tabular" contenteditable="true">2024 – 2025</span>
+          </div>
+          <ul class="entry-bullets" contenteditable="true">
+            <li><strong>Ketua Divisi Media Visual — FUNMATCH</strong> (Nov 2025) &amp; <strong>Dies Natalis RPL</strong> (Jun 2025): Mengarahkan sistem desain publikasi, komunikasi visual, dan konsistensi identitas acara.</li>
+            <li><strong>Ketua Divisi Logistik — RPL Goes To School</strong> (Sep 2025): Mengelola kebutuhan operasional dan koordinasi teknis lapangan bersama mitra <strong>SMKN 13 Bandung</strong> dan <strong>SMK Assalaam Bandung</strong>.</li>
+            <li><strong>Peran Tambahan:</strong> <strong>Ketua Divisi Acara — Malam Keakraban</strong> (Apr 2025), <strong>Koordinator Publikasi &amp; Dokumentasi — Studi Banding</strong> (Mei 2025), dan <strong>Mentor Orientasi Mahasiswa Baru</strong> (Okt 2025).</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- PENDIDIKAN -->
+      <section class="main-section">
+        <div class="main-section-header">
+          <h2 class="main-section-title" contenteditable="true">Pendidikan</h2>
+        </div>
+        <article class="entry">
+          <h3 class="edu-school" contenteditable="true">Universitas Pendidikan Indonesia (UPI) — Kampus Cibiru, Bandung</h3>
+          <p class="edu-details tabular" contenteditable="true">
+            S1 Rekayasa Perangkat Lunak &nbsp;|&nbsp; <strong>IPK: 3,87 / 4,00</strong> &nbsp;|&nbsp; 2024 – Sekarang (Perkiraan Lulus: 2027)
+          </p>
+        </article>
+      </section>
+
+      <div class="add-section-bar" id="addSectionBar">
+        <button type="button" class="btn-add-main" onclick="addMainSection()">+ Tambah Section Baru</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Upload foto profil lokal (100% offline)
+    document.getElementById('photoInput').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = document.getElementById('photoPreview');
+        img.src = ev.target.result;
+        img.style.display = 'block';
+        document.getElementById('photoPlaceholder').style.display = 'none';
+        document.getElementById('photoWrapper').classList.remove('no-photo');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Tambah kategori Keahlian Teknis baru
+    function addTechSkill() {
+      const list = document.getElementById('techSkillsList');
+      const card = document.createElement('div');
+      card.className = 'tech-group';
+      card.innerHTML = `
+        <div class="tech-group-content">
+          <div class="tech-category" contenteditable="true">Kategori Baru</div>
+          <div class="tech-items" contenteditable="true">Skill 1, Skill 2</div>
+        </div>
+        <button type="button" class="btn-remove" onclick="this.parentElement.remove()" title="Hapus">×</button>
+      `;
+      list.appendChild(card);
+    }
+
+    // Tambah section baru di area utama
+    function addMainSection() {
+      const bar = document.getElementById('addSectionBar');
+      const sec = document.createElement('section');
+      sec.className = 'main-section';
+      sec.innerHTML = `
+        <div class="main-section-header">
+          <h2 class="main-section-title" contenteditable="true">Judul Section Baru</h2>
+          <button type="button" class="btn-remove" onclick="this.closest('.main-section').remove()" title="Hapus section">×</button>
+        </div>
+        <ul class="entry-bullets" contenteditable="true">
+          <li>Tulis poin pengalaman atau sertifikasi di sini.</li>
+        </ul>
+      `;
+      bar.parentNode.insertBefore(sec, bar);
+    }
+  </script>
+</body>
+</html>
