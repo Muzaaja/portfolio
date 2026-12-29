@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  /* Option B Locked: Matte Evergreen & Misty Alpine */
+  --bg-pine-canvas: #111c16;
+  --bg-pine-mist: #14211a;
+  --bg-pine-card: #1b2c24;
+  --bg-alpine-glass: rgba(27, 44, 36, 0.78);
+  --accent-sage: #a7d796;
+  --accent-sage-hover: #8ec67b;
+  --accent-lake: #67b7c4;
+  --accent-soft: #22362c;
+  --text-primary: #f2f5f0;
+  --text-muted: #a5b8ae;
+  --border-pine: #2e463b;
+  --border-lake-soft: rgba(103, 183, 196, 0.3);
+  --on-sage: #0f1a14;
+}
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Remove native scroll-smooth so Lenis owns smooth scrolling without conflict */
+html {
+  background-color: var(--bg-pine-canvas);
+  color: var(--text-primary);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  background-color: var(--bg-pine-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Ultra-subtle topographic contour lines overlay for #111C16 & #14211A */
+.bg-topo-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none'%3E%3Cpath d='M-50 120C90 60 210 190 360 130C470 86 550 140 650 110' stroke='%23A7D796' stroke-opacity='0.045' stroke-width='1.2'/%3E%3Cpath d='M-40 280C120 210 240 340 410 270C510 230 570 290 640 260' stroke='%2367B7C4' stroke-opacity='0.04' stroke-width='1.1'/%3E%3Cpath d='M-60 460C110 390 250 510 420 440C520 400 580 450 650 430' stroke='%23A7D796' stroke-opacity='0.04' stroke-width='1.2'/%3E%3Cellipse cx='480' cy='180' rx='110' ry='55' stroke='%23A7D796' stroke-opacity='0.035' stroke-width='1'/%3E%3Cellipse cx='140' cy='410' rx='130' ry='62' stroke='%2367B7C4' stroke-opacity='0.035' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+
+::selection {
+  background: rgba(167, 215, 150, 0.28);
+  color: #f2f5f0;
+}
+
+/* Signature 3D Frosted Glass Folder variables & transitions */
+.gf-card {
+  perspective: 1400px;
+}
+
+.gf-flap {
+  transform-origin: bottom center;
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1), border-color 300ms ease;
+}
+
+.gf-card:hover .gf-flap {
+  transform: rotateX(-13deg);
+}
+
+.gf-card[data-open="true"] .gf-flap {
+  transform: rotateX(-25deg);
+}
+
+.gf-peek {
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Vertical gradient scroll mask for long timeline lists */
+.timeline-scroll-mask {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+
+/* Gentle horizontal shake for form validation errors */
+@keyframes gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.animate-gentle-shake {
+  animation: gentle-shake 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Frameless text button underline glow utility */
+.underline-glow-bar {
+  box-shadow: 0 2px 14px rgba(167, 215, 150, 0.78), 0 0 6px rgba(103, 183, 196, 0.45);
+}
+
+.frameless-input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(46, 70, 59, 0.85);
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+  transition: border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.frameless-input:focus {
+  outline: none;
+  border-bottom-color: #a7d796;
+  box-shadow: 0 4px 12px -4px rgba(167, 215, 150, 0.55);
+}
+
+/* Reduced Motion Guardrail */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
