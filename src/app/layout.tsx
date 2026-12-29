@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { Toaster } from "sonner";
+import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
+import { FolderTransitionProvider } from "@/components/FolderTransitionProvider";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  title: {
+    default: "Muhammad Zaidan Rahman | Full-Stack Web, AI & UI/UX Portfolio",
+    template: "%s | Muhammad Zaidan Rahman",
+  },
+  description:
+    "Interactive portfolio of Muhammad Zaidan Rahman — Software Engineering Student (UPI), Technical Coordinator, Full-Stack Web Developer (Laravel, Next.js, Python AI), and UI/UX Designer.",
+  openGraph: {
+    title: "Muhammad Zaidan Rahman — Interactive Nature Dark Mode Portfolio",
+    description:
+      "Explore RUCA, Zenith, SSMM, Wastrakarya, and collaborative web & AI projects in an atmospheric dark-mode nature showcase.",
+    type: "website",
+    locale: "id_ID",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="id">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen bg-[#111C16] text-[#F2F5F0] antialiased selection:bg-[#A7D796]/30">
+        <SmoothScrollProvider>
+          <FolderTransitionProvider>{children}</FolderTransitionProvider>
+        </SmoothScrollProvider>
+        <Toaster
+          position="bottom-right"
+          theme="dark"
+          toastOptions={{
+            style: {
+              background: "#1B2C24",
+              border: "1px solid #2E463B",
+              color: "#F2F5F0",
+            },
+          }}
+        />
+      </body>
+    </html>
+  );
+}
