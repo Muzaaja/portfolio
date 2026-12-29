@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E1813"/>
+      <stop offset="55%" stop-color="#162D33"/>
+      <stop offset="100%" stop-color="#111C16"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#67B7C4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#67B7C4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#g)"/>
+  <rect width="1280" height="800" fill="url(#glow)"/>
+  <rect x="84" y="76" width="1112" height="648" rx="26" fill="#122019" fill-opacity="0.88" stroke="#F2F5F0" stroke-opacity="0.12" stroke-width="2"/>
+  <circle cx="126" cy="114" r="7" fill="#F2F5F0" fill-opacity="0.24"/>
+  <circle cx="150" cy="114" r="7" fill="#F2F5F0" fill-opacity="0.18"/>
+  <circle cx="174" cy="114" r="7" fill="#F2F5F0" fill-opacity="0.14"/>
+  <rect x="220" y="104" width="240" height="20" rx="10" fill="#F2F5F0" fill-opacity="0.07"/>
+  <line x1="84" y1="148" x2="1196" y2="148" stroke="#F2F5F0" stroke-opacity="0.08" stroke-width="1.5"/>
+  <rect x="136" y="204" width="120" height="26" rx="13" fill="#67B7C4" fill-opacity="0.18"/>
+  <text x="196" y="222" fill="#67B7C4" font-family="monospace" font-size="14" font-weight="700" text-anchor="middle">WEB APP</text>
+  <text x="136" y="316" fill="#F2F5F0" font-family="system-ui, sans-serif" font-size="76" font-weight="800" letter-spacing="-2">SAGU</text>
+  <text x="136" y="368" fill="#F2F5F0" fill-opacity="0.68" font-family="system-ui, sans-serif" font-size="26" font-weight="500">PAUD Learning Generator</text>
+  <rect x="136" y="438" width="420" height="18" rx="9" fill="#F2F5F0" fill-opacity="0.14"/>
+  <rect x="136" y="472" width="310" height="14" rx="7" fill="#F2F5F0" fill-opacity="0.08"/>
+  <rect x="136" y="540" width="164" height="118" rx="18" fill="#1A2C23" stroke="#F2F5F0" stroke-opacity="0.1"/>
+  <rect x="320" y="540" width="164" height="118" rx="18" fill="#1A2C23" stroke="#F2F5F0" stroke-opacity="0.1"/>
+  <rect x="160" y="570" width="68" height="12" rx="6" fill="#67B7C4" fill-opacity="0.7"/>
+  <rect x="160" y="598" width="112" height="22" rx="8" fill="#F2F5F0" fill-opacity="0.2"/>
+  <rect x="344" y="570" width="68" height="12" rx="6" fill="#67B7C4" fill-opacity="0.7"/>
+  <rect x="344" y="598" width="96" height="22" rx="8" fill="#F2F5F0" fill-opacity="0.2"/>
+  <rect x="648" y="200" width="492" height="458" rx="22" fill="#16261E" stroke="#67B7C4" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M684 548 C 760 440, 840 490, 920 380 C 995 280, 1060 320, 1106 258" fill="none" stroke="#67B7C4" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="920" cy="380" r="10" fill="#67B7C4"/>
+  <circle cx="1106" cy="258" r="8" fill="#F2F5F0"/>
+  <rect x="684" y="588" width="180" height="14" rx="7" fill="#F2F5F0" fill-opacity="0.18"/>
+  <rect x="684" y="614" width="120" height="10" rx="5" fill="#F2F5F0" fill-opacity="0.1"/>
+  <text x="1140" y="760" fill="#F2F5F0" fill-opacity="0.35" font-family="monospace" font-size="16" text-anchor="end">ZAIDAN // 2025</text>
+</svg>
