@@ -45,36 +45,60 @@ export function FloatingMascotNavbar() {
   const { scrollTo, isLockedRef } = useSmoothScroll();
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+
+    const syncScrollState = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+
       // Keep navbar blur-free while scrolling through the Hero canopy; enable frosted gradient once approaching About
-      setIsScrolled(window.scrollY > window.innerHeight * 0.95);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+      setIsScrolled(scrollY > vh * 0.95);
 
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (!sections.length) return;
+      if (isLockedRef.current) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isLockedRef.current) return;
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
+      // Top & bottom edge anchors
+      if (scrollY < 40) {
+        setActiveId("home");
+        return;
+      }
+
+      const docHeight = document.documentElement.scrollHeight;
+      if (scrollY + vh >= docHeight - 40) {
+        setActiveId("contact");
+        return;
+      }
+
+      // Deterministic geometric ScrollSpy (works accurately regardless of tall sticky sections like 180vh Hero / 225vh About)
+      const probeY = vh * 0.38;
+      let currentId: string = "home";
+
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          currentId = item.id;
         }
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.01, 0.1, 0.35, 0.65] }
-    );
+      }
 
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+      setActiveId(currentId);
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(syncScrollState);
+    };
+
+    syncScrollState();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [isLockedRef]);
 
   const handleNavClick = (
