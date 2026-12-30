@@ -20,7 +20,7 @@ export function FloatingMascotNavbar() {
   const [activeId, setActiveId] = useState<string>("home");
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [clickNavNonce, setClickNavNonce] = useState<number>(0);
-  const [mascotX, setMascotX] = useState<number | null>(null);
+  const [tabCenters, setTabCenters] = useState<number[]>([]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -45,26 +45,32 @@ export function FloatingMascotNavbar() {
     prevActiveIndexRef.current = activeIndex;
   }, [activeIndex]);
 
-  // Measure horizontal center of active nav link dynamically (updates on active change & resize)
-  const measureActiveCenter = useCallback(() => {
-    const linkEl = linkRefs.current[activeIndex];
-    if (!linkEl) return;
-    setMascotX(linkEl.offsetLeft + linkEl.offsetWidth / 2);
-  }, [activeIndex]);
+  // Measure ALL nav link horizontal centers up front so mascotX updates synchronously on the exact same render as activeIndex
+  const measureAllTabCenters = useCallback(() => {
+    const centers = NAV_ITEMS.map((_, idx) => {
+      const el = linkRefs.current[idx];
+      return el ? el.offsetLeft + el.offsetWidth / 2 : 0;
+    });
+    if (centers.some((c) => c > 0)) {
+      setTabCenters(centers);
+    }
+  }, []);
 
   useEffect(() => {
-    measureActiveCenter();
+    measureAllTabCenters();
     const navEl = navRef.current;
     if (!navEl) return;
 
-    const ro = new ResizeObserver(() => measureActiveCenter());
+    const ro = new ResizeObserver(() => measureAllTabCenters());
     ro.observe(navEl);
-    window.addEventListener("resize", measureActiveCenter, { passive: true });
+    window.addEventListener("resize", measureAllTabCenters, { passive: true });
     return () => {
       ro.disconnect();
-      window.removeEventListener("resize", measureActiveCenter);
+      window.removeEventListener("resize", measureAllTabCenters);
     };
-  }, [measureActiveCenter]);
+  }, [measureAllTabCenters]);
+
+  const mascotX = tabCenters[activeIndex] ?? null;
 
   useEffect(() => {
     let rafId = 0;

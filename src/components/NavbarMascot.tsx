@@ -114,7 +114,7 @@ export function NavbarMascot({
     }
   }, []);
 
-  // Sync X position immediately on first measurement or resize when stationary
+  // Always keep xPos aligned with targetX on first measurement, resize, or any coordinate correction
   useEffect(() => {
     if (targetX === null) return;
     if (!hasInitializedRef.current) {
@@ -123,10 +123,7 @@ export function NavbarMascot({
       setXPos(targetX);
       return;
     }
-    if (!isTransitioningRef.current) {
-      setMoveDuration(0.18);
-      setXPos(targetX);
-    }
+    setXPos(targetX);
   }, [targetX]);
 
   // 1. Reduced Motion Override

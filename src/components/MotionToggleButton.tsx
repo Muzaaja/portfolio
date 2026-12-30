@@ -12,12 +12,12 @@ export interface MotionToggleButtonProps {
 }
 
 /**
- * Floating Palette Motion-Toggle Button
+ * Draggable Floating Palette Motion-Toggle Button
  *
- * - Pixel-locked image swap between toggle_awake.png and toggle_sleep.png inside aspect-[969/869].
- * - Desktop (>= 768px): Frameless 76px fixed bottom-right with gentle float when awake & hover/focus tooltip.
- * - Mobile (< 768px): Compact 56px frosted pill with scroll-aware auto-dim (opacity 0.4, scale 0.92)
- *   and 1.6s floating tap feedback toast.
+ * - Pixel-locked swap between toggle_awake.png and toggle_sleep.png inside aspect-[969/869].
+ * - Freely draggable anywhere within the viewport (drag threshold prevents accidental toggles on drag).
+ * - Tooltip ("Disable effect" / "Click to enable effect") appears ONLY while hovered or briefly on click,
+ *   and disappears cleanly once the pointer leaves.
  */
 export function MotionToggleButton({
   mobileVariant = "floating",
@@ -25,12 +25,34 @@ export function MotionToggleButton({
 }: MotionToggleButtonProps) {
   const { isMotionEnabled, mounted, toggleMotion } = useMotion();
   const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [clickTipVisible, setClickTipVisible] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const [isMobileScrolling, setIsMobileScrolling] = useState(false);
-  const [mobileToast, setMobileToast] = useState<string | null>(null);
+  const [bounds, setBounds] = useState({ left: -1200, right: 0, top: -700, bottom: 0 });
 
+  const wasDraggedRef = useRef(false);
   const scrollIdleTimerRef = useRef<number | null>(null);
-  const toastTimerRef = useRef<number | null>(null);
+  const clickTipTimerRef = useRef<number | null>(null);
+
+  // Compute safe viewport drag constraints dynamically
+  useEffect(() => {
+    const updateBounds = () => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const btnW = vw >= 768 ? 76 : 68;
+      const btnH = vw >= 768 ? 68 : 62;
+      const pad = 16;
+      setBounds({
+        left: -(vw - btnW - pad * 2),
+        right: 0,
+        top: -(vh - btnH - pad * 2),
+        bottom: 0,
+      });
+    };
+    updateBounds();
+    window.addEventListener("resize", updateBounds, { passive: true });
+    return () => window.removeEventListener("resize", updateBounds);
+  }, []);
 
   // Mobile scroll-aware auto-dim (restores 350ms after scrolling stops)
   useEffect(() => {
@@ -58,79 +80,80 @@ export function MotionToggleButton({
 
   useEffect(() => {
     return () => {
-      if (toastTimerRef.current !== null) {
-        window.clearTimeout(toastTimerRef.current);
+      if (clickTipTimerRef.current !== null) {
+        window.clearTimeout(clickTipTimerRef.current);
       }
     };
   }, []);
 
   if (!mounted) return null;
 
-  const handleToggle = () => {
-    const nextState = !isMotionEnabled;
+  const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    // Do not toggle when releasing a drag gesture
+    if (wasDraggedRef.current) {
+      wasDraggedRef.current = false;
+      return;
+    }
+
+    // Prevent mouse-click focus from keeping tooltip stuck after pointer leaves
+    e.currentTarget.blur();
     toggleMotion();
 
-    // Mobile tap feedback toast (1.6s)
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
-      setMobileToast(nextState ? "Effects enabled" : "Disable effect");
-      if (toastTimerRef.current !== null) {
-        window.clearTimeout(toastTimerRef.current);
-      }
-      toastTimerRef.current = window.setTimeout(() => {
-        setMobileToast(null);
-      }, 1600);
+    // Show crisp status text briefly on click/tap, then auto-hide cleanly
+    setClickTipVisible(true);
+    if (clickTipTimerRef.current !== null) {
+      window.clearTimeout(clickTipTimerRef.current);
     }
+    clickTipTimerRef.current = window.setTimeout(() => {
+      setClickTipVisible(false);
+    }, 1500);
   };
 
-  const showDesktopTooltip = hovered || focused;
-  const tooltipText = isMotionEnabled
+  const labelText = isMotionEnabled
     ? "Disable effect"
     : "Click to enable effect";
 
-  const ariaLabel = isMotionEnabled
-    ? "Disable effect"
-    : "Click to enable effect";
-
+  const showLabel = !isDragging && (hovered || clickTipVisible);
   const isInlineHeader = mobileVariant === "inline-header";
 
   return (
-    <div
+    <motion.div
+      drag={!isInlineHeader}
+      dragConstraints={bounds}
+      dragMomentum={false}
+      dragElastic={0.08}
+      onDragStart={() => {
+        wasDraggedRef.current = true;
+        setIsDragging(true);
+        setHovered(false);
+        setClickTipVisible(false);
+      }}
+      onDragEnd={() => {
+        setIsDragging(false);
+        window.setTimeout(() => {
+          wasDraggedRef.current = false;
+        }, 120);
+      }}
       className={cn(
         isInlineHeader
           ? "relative inline-flex items-center md:fixed md:right-6 md:bottom-6 md:z-50"
-          : "fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 md:right-6 md:bottom-6",
+          : "fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 touch-none md:right-6 md:bottom-6",
+        isDragging ? "cursor-grabbing" : "cursor-grab",
         className
       )}
     >
-      {/* Mobile Tap Feedback Toast */}
+      {/* Minimalist Tooltip: appears ONLY on hover or briefly after click, hides cleanly when left */}
       <AnimatePresence>
-        {mobileToast && (
+        {showLabel && (
           <motion.div
-            initial={{ opacity: 0, y: 6, scale: 0.96 }}
+            initial={{ opacity: 0, y: 4, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.96 }}
-            transition={{ duration: 0.18 }}
-            role="status"
-            aria-live="polite"
-            className="pointer-events-none absolute right-0 bottom-full mb-2.5 whitespace-nowrap rounded-full border border-[#F2F5F0]/14 bg-[#111C16]/92 px-3 py-1.5 text-[11px] font-medium text-[#F2F5F0] shadow-xl backdrop-blur-md md:hidden"
-          >
-            {mobileToast}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Desktop Left-Side Minimalist Glass Tooltip */}
-      <AnimatePresence>
-        {showDesktopTooltip && (
-          <motion.div
-            initial={{ opacity: 0, x: 6 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 6 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             role="tooltip"
-            className="pointer-events-none absolute top-1/2 right-full mr-3.5 hidden -translate-y-1/2 whitespace-nowrap rounded-full border border-[#F2F5F0]/14 bg-[#111C16]/90 px-3.5 py-1.5 text-xs font-medium text-[#F2F5F0]/92 shadow-xl backdrop-blur-md md:block"
+            className="pointer-events-none absolute right-0 bottom-full mb-2.5 whitespace-nowrap rounded-full border border-[#F2F5F0]/14 bg-[#111C16]/92 px-3.5 py-1.5 text-xs font-medium text-[#F2F5F0]/92 shadow-xl backdrop-blur-md md:top-1/2 md:right-full md:bottom-auto md:mb-0 md:mr-3.5 md:-translate-y-1/2"
           >
-            {tooltipText}
+            {labelText}
           </motion.div>
         )}
       </AnimatePresence>
@@ -140,36 +163,32 @@ export function MotionToggleButton({
         type="button"
         role="switch"
         aria-checked={isMotionEnabled}
-        aria-label={ariaLabel}
+        aria-label={labelText}
         onClick={handleToggle}
         onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
+        onMouseLeave={() => {
+          setHovered(false);
+          setClickTipVisible(false);
+        }}
         animate={
-          isMotionEnabled
-            ? {
-                y: [0, -4, 0],
-              }
+          isMotionEnabled && !isDragging
+            ? { y: [0, -4, 0] }
             : { y: 0 }
         }
         transition={
-          isMotionEnabled
-            ? {
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }
-            : { duration: 0 }
+          isMotionEnabled && !isDragging
+            ? { duration: 3, repeat: Infinity, ease: "easeInOut" }
+            : { duration: 0.15 }
         }
-        whileHover={isMotionEnabled ? { scale: 1.07 } : undefined}
+        whileHover={isMotionEnabled && !isDragging ? { scale: 1.07 } : undefined}
         whileTap={{ scale: 0.95 }}
         className={cn(
-          "group relative block cursor-pointer select-none transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A7D796]",
+          "group relative block select-none transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A7D796]",
+          isDragging ? "cursor-grabbing" : "cursor-pointer",
           // Mobile frosted compact container vs Desktop completely frameless
           "rounded-2xl border border-white/10 bg-black/35 p-1.5 shadow-lg backdrop-blur-md md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none",
           // Mobile scroll-aware auto-dim
-          isMobileScrolling && !isInlineHeader
+          isMobileScrolling && !isInlineHeader && !isDragging
             ? "scale-[0.92] opacity-40 md:scale-100 md:opacity-100"
             : isMotionEnabled
               ? "opacity-100"
@@ -178,7 +197,7 @@ export function MotionToggleButton({
       >
         {/* Pixel-Locked 969x869 Aspect Wrapper */}
         <span className="relative block aspect-[969/869] w-[56px] md:w-[76px]">
-          {/* Awake State (Animations ON) */}
+          {/* Awake State (Effects ON) */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={MASCOT_TOGGLE_PATHS.awake}
@@ -190,7 +209,7 @@ export function MotionToggleButton({
             )}
           />
 
-          {/* Sleep State (Animations OFF / Reduced Motion) */}
+          {/* Sleep State (Heavy Effects OFF) */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={MASCOT_TOGGLE_PATHS.sleep}
@@ -203,7 +222,7 @@ export function MotionToggleButton({
           />
         </span>
       </motion.button>
-    </div>
+    </motion.div>
   );
 }
 
