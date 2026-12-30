@@ -32,7 +32,7 @@ export function ButtonGlowPulse() {
       document.body.appendChild(pulse);
       window.setTimeout(() => {
         pulse.remove();
-      }, 560);
+      }, 660);
     };
 
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
