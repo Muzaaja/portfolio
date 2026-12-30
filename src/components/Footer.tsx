@@ -18,8 +18,8 @@ const FOOTER_CONTACT_ITEMS = [
   },
   {
     id: "phone",
-    label: "+62 896 1732 3344",
-    href: "tel:+6289617323344",
+    label: "+62 813 2180 3535",
+    href: "tel:+6281321803535",
     Icon: Phone,
   },
   {
