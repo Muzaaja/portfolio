@@ -73,7 +73,7 @@ export async function submitContactAction(input: {
       const resend = new Resend(process.env.RESEND_API_KEY);
       await resend.emails.send({
         from: "Portfolio Contact <onboarding@resend.dev>",
-        to: process.env.CONTACT_TO_EMAIL || "muh.zaidan.rahman@gmail.com",
+        to: process.env.CONTACT_TO_EMAIL || "muhm.zaidan.rahman@gmail.com",
         replyTo: email,
         subject: `[Portfolio] Pesan Baru dari ${name}`,
         text: `Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`,

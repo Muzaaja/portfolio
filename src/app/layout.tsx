@@ -8,19 +8,41 @@ import { PaletteToggleButton } from "@/components/PaletteToggleButton";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://muh-zaidan.vercel.app"),
   title: {
-    default: "Muhammad Zaidan Rahman | Full-Stack Web, AI & UI/UX Portfolio",
-    template: "%s | Muhammad Zaidan Rahman",
+    default: "Muhammad Zaidan Rahman - Portofolio",
+    template: "%s | Muhammad Zaidan Rahman - Portofolio",
   },
   description:
     "Interactive portfolio of Muhammad Zaidan Rahman — Software Engineering Student (UPI), Technical Coordinator, Full-Stack Web Developer (Laravel, Next.js, Python AI), and UI/UX Designer.",
+  icons: {
+    icon: [{ url: "/assets/mascot/toggle/toggle_awake.png", type: "image/png" }],
+    shortcut: "/assets/mascot/toggle/toggle_awake.png",
+    apple: "/assets/mascot/toggle/toggle_awake.png",
+  },
   openGraph: {
-    title: "Muhammad Zaidan Rahman — Interactive Nature Dark Mode Portfolio",
+    title: "Muhammad Zaidan Rahman - Portofolio",
     description:
       "Explore RUCA, Zenith, SSMM, Wastrakarya, and collaborative web & AI projects in an atmospheric dark-mode nature showcase.",
+    url: "https://muh-zaidan.vercel.app",
+    siteName: "Muhammad Zaidan Rahman - Portofolio",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Muhammad Zaidan Rahman - Portofolio",
+      },
+    ],
     type: "website",
     locale: "id_ID",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Muhammad Zaidan Rahman - Portofolio",
+    description:
+      "Explore RUCA, Zenith, SSMM, Wastrakarya, and collaborative web & AI projects in an atmospheric dark-mode nature showcase.",
+    images: ["/og-image.png"],
   },
 };
 

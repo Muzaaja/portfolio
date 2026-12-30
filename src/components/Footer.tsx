@@ -12,8 +12,8 @@ export interface FooterProps {
 const FOOTER_CONTACT_ITEMS = [
   {
     id: "email",
-    label: "muh.zaidan.rahman@gmail.com",
-    href: "mailto:muh.zaidan.rahman@gmail.com",
+    label: "muhm.zaidan.rahman@gmail.com",
+    href: "mailto:muhm.zaidan.rahman@gmail.com",
     Icon: Mail,
   },
   {

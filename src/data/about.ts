@@ -78,7 +78,7 @@ export const ABOUT_DATA: AboutContent = {
     {
       id: "email",
       label: "Email",
-      href: "mailto:muh.zaidan.rahman@gmail.com",
+      href: "mailto:muhm.zaidan.rahman@gmail.com",
     },
   ],
   detail: {
