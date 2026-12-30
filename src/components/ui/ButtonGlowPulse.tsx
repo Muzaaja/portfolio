@@ -18,7 +18,9 @@ export function ButtonGlowPulse() {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      const interactive = target.closest("button:not(:disabled), a[href]");
+      const interactive = target.closest(
+        'button:not(:disabled), a[href], input:not([type="hidden"]):not(:disabled), textarea:not(:disabled)'
+      );
       if (!interactive) return;
 
       const pulse = document.createElement("span");

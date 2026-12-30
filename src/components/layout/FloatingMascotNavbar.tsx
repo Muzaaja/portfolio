@@ -135,12 +135,20 @@ export function FloatingMascotNavbar() {
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.id, item.href)}
                 className={cn(
-                  "relative flex min-h-[40px] items-center py-1.5 text-sm font-semibold tracking-wide transition-colors focus-visible:outline-none",
+                  "group relative flex min-h-[40px] items-center py-1.5 text-sm font-semibold tracking-wide transition-colors focus-visible:outline-none",
                   isActive
-                    ? "text-[#A7D796]"
-                    : "text-[#A5B8AE] hover:text-[#F2F5F0]"
+                    ? "text-[#A7D796] [text-shadow:0_2px_14px_rgba(167,215,150,0.65)]"
+                    : "text-[#A5B8AE] hover:text-[#F2F5F0] hover:[text-shadow:0_2px_14px_rgba(167,215,150,0.55)]"
                 )}
               >
+                {/* Soft upward-radiating underlight cone on hover or active */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none absolute -inset-x-3 bottom-0 h-7 rounded-full bg-[radial-gradient(ellipse_at_bottom,rgba(167,215,150,0.34)_0%,rgba(167,215,150,0)_72%)] transition-opacity duration-300",
+                    isActive ? "opacity-100" : "opacity-0 group-hover:opacity-85"
+                  )}
+                />
                 {isActive && (
                   <>
                     <motion.span
@@ -157,7 +165,7 @@ export function FloatingMascotNavbar() {
                     />
                   </>
                 )}
-                <span>{item.label}</span>
+                <span className="relative z-10">{item.label}</span>
               </a>
             );
           })}
