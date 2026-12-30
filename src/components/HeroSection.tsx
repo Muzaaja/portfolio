@@ -60,8 +60,9 @@ export function HeroSection() {
             reduceMotion: boolean;
           };
 
-          // Static accessible composition for reduced-motion preference or MotionToggle OFF
-          if (reduceMotion || !isMotionEnabled) {
+          // Static accessible composition ONLY for OS prefers-reduced-motion;
+          // when user clicks "Disable effect", scroll transition stays smooth while mouse cursor parallax turns OFF!
+          if (reduceMotion) {
             gsap.set(
               [
                 layer1ScrollRef.current,
@@ -170,9 +171,9 @@ export function HeroSection() {
             0.35
           );
 
-          // B. Interactive Mouse-Move Depth (Desktop fine-pointer & >= 768px only)
+          // B. Interactive Mouse-Move Depth (Desktop fine-pointer & >= 768px & Effects ON only)
           // Calibrated precisely within md:scale-[1.03] (~22px X / ~14px Y bleed) so zero edge ever leaks
-          if (!isMobile && isFinePointer) {
+          if (!isMobile && isFinePointer && isMotionEnabled) {
             const qOpts = { duration: 0.85, ease: "power3.out" };
 
             const bgX = gsap.quickTo(layer1MouseRef.current, "x", qOpts);

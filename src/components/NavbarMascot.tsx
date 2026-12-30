@@ -27,6 +27,25 @@ const IDLE_REACTIONS: MascotSpriteKey[] = [
   "excited",
   "thinking",
   "wave_hello",
+  "shy_blush",
+];
+
+const CLICK_REACTIONS: MascotSpriteKey[] = [
+  "shy_blush",
+  "excited",
+  "wink_peace",
+  "wave_hello",
+  "thinking",
+  "jump_midair",
+];
+
+type ClickActionKind = "hop" | "wiggle" | "double_hop" | "bounce";
+
+const CLICK_ACTIONS: ClickActionKind[] = [
+  "hop",
+  "wiggle",
+  "double_hop",
+  "bounce",
 ];
 
 type AnimPhase =
@@ -63,9 +82,13 @@ export function NavbarMascot({
   const [facingLeft, setFacingLeft] = useState<boolean>(false);
   const [xPos, setXPos] = useState<number>(targetX ?? 0);
   const [moveDuration, setMoveDuration] = useState<number>(0);
+  const [clickAction, setClickAction] = useState<ClickActionKind>("hop");
+  const [clickActionNonce, setClickActionNonce] = useState<number>(0);
 
   const prevIndexRef = useRef<number>(activeIndex);
   const prevClickNonceRef = useRef<number>(clickNavNonce);
+  const lastIdleSpriteRef = useRef<MascotSpriteKey>("idle");
+  const lastClickSpriteRef = useRef<MascotSpriteKey>("idle");
   const hasInitializedRef = useRef<boolean>(false);
   const isTransitioningRef = useRef<boolean>(false);
 
@@ -138,16 +161,17 @@ export function NavbarMascot({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMotionEnabled, mounted]);
 
-  // 2. Dynamic Idle Expression Cycle (every 4.5s–7s when stationary in "idle")
+  // 2. Dynamic Randomized Idle Expression Cycle (every 4.2s–6.5s when stationary in "idle")
   useEffect(() => {
     clearIdleTimer();
     if (!isMotionEnabled || phase !== "idle") return;
 
-    const delay = 4500 + Math.random() * 2500;
+    const delay = 4200 + Math.random() * 2300;
     idleTimerRef.current = window.setTimeout(() => {
       if (isTransitioningRef.current) return;
-      const pick =
-        IDLE_REACTIONS[Math.floor(Math.random() * IDLE_REACTIONS.length)];
+      const pool = IDLE_REACTIONS.filter((s) => s !== lastIdleSpriteRef.current);
+      const pick = pool[Math.floor(Math.random() * pool.length)] ?? "wink_peace";
+      lastIdleSpriteRef.current = pick;
       setSprite(pick);
       setPhase("idle_reaction");
 
@@ -156,7 +180,7 @@ export function NavbarMascot({
           setSprite("idle");
           setPhase("idle");
         }
-      }, 1400);
+      }, 1450);
     }, delay);
 
     return clearIdleTimer;
@@ -228,7 +252,8 @@ export function NavbarMascot({
     if (targetX === null || prevIdx === activeIndex) return;
 
     if (!isMotionEnabled) {
-      setMoveDuration(0);
+      // Keep smooth horizontal slide synced with active underline even when heavy effects are disabled
+      setMoveDuration(0.28);
       setXPos(targetX);
       setSprite("sleepy_doze");
       setPhase("sleepy");
@@ -331,40 +356,57 @@ export function NavbarMascot({
     };
   }, [clearTransitionTimers, clearIdleTimer]);
 
-  // Direct Click Easter Egg on the Mascot itself
+  // Direct Click Easter Egg on the Mascot itself (randomized pose + randomized playful action on every click)
   const handleMascotClick = () => {
     if (!isMotionEnabled || isTransitioningRef.current) return;
     clearTransitionTimers();
     clearIdleTimer();
 
-    const pick: MascotSpriteKey =
-      Math.random() > 0.45 ? "shy_blush" : "excited";
+    const pool = CLICK_REACTIONS.filter((s) => s !== lastClickSpriteRef.current);
+    const pick = pool[Math.floor(Math.random() * pool.length)] ?? "excited";
+    lastClickSpriteRef.current = pick;
+
+    const nextAction =
+      CLICK_ACTIONS[Math.floor(Math.random() * CLICK_ACTIONS.length)] ?? "hop";
+    setClickAction(nextAction);
+    setClickActionNonce((n) => n + 1);
+    setFacingLeft(Math.random() > 0.65);
     setSprite(pick);
     setPhase("click_reaction");
 
     scheduleTransition(() => {
+      setFacingLeft(false);
       setSprite("idle");
       setPhase("idle");
-    }, 1250);
+    }, 1300);
   };
 
   if (targetX === null) return null;
 
-  // Vertical arc & squash-stretch motion driven by current phase
+  // Vertical arc & playful randomized click motions driven by current phase
+  const clickAnimate =
+    clickAction === "wiggle"
+      ? { y: [0, -5, 0], rotate: [0, -9, 9, -5, 0], scaleY: 1 }
+      : clickAction === "double_hop"
+        ? { y: [0, -11, 0, -8, 0], rotate: 0, scaleY: [1, 1.05, 0.94, 1.04, 1] }
+        : clickAction === "bounce"
+          ? { y: [0, 3, -12, 0], rotate: 0, scaleY: [1, 0.88, 1.08, 1] }
+          : { y: [0, -10, 0], rotate: [0, 4, 0], scaleY: [1, 1.05, 1] };
+
   const verticalAnimate =
     !isMotionEnabled
-      ? { y: 0, scaleY: 1 }
+      ? { y: 0, rotate: 0, scaleY: 1 }
       : phase === "crouch"
-        ? { y: 2, scaleY: 0.92 }
+        ? { y: 2, rotate: 0, scaleY: 0.92 }
         : phase === "jump"
-          ? { y: [0, -22, 0], scaleY: [0.95, 1.05, 1] }
+          ? { y: [0, -22, 0], rotate: 0, scaleY: [0.95, 1.05, 1] }
           : phase === "run"
-            ? { y: [0, -5, 0, -5, 0], scaleY: 1 }
+            ? { y: [0, -5, 0, -5, 0], rotate: 0, scaleY: 1 }
             : phase === "land"
-              ? { y: [0, 2, 0], scaleY: [1, 0.91, 1] }
+              ? { y: [0, 2, 0], rotate: 0, scaleY: [1, 0.91, 1] }
               : phase === "click_reaction"
-                ? { y: [0, -8, 0], scaleY: [1, 1.04, 1] }
-                : { y: 0, scaleY: 1 };
+                ? clickAnimate
+                : { y: 0, rotate: 0, scaleY: 1 };
 
   const verticalTransition =
     phase === "jump"
@@ -374,7 +416,7 @@ export function NavbarMascot({
         : phase === "land"
           ? { duration: 0.14, ease: "easeOut" as const }
           : phase === "click_reaction"
-            ? { duration: 0.34, ease: "easeOut" as const }
+            ? { duration: 0.46, ease: [0.22, 1, 0.36, 1] as const }
             : { duration: 0.09, ease: "easeOut" as const };
 
   return (
@@ -382,13 +424,14 @@ export function NavbarMascot({
       initial={false}
       animate={{ x: xPos }}
       transition={
-        !isMotionEnabled || moveDuration === 0
+        moveDuration === 0
           ? { duration: 0 }
           : { duration: moveDuration, ease: [0.22, 1, 0.36, 1] }
       }
       className="pointer-events-none absolute -top-[36px] left-0 z-20 -ml-[23px] h-[46px] w-[46px] select-none"
     >
       <motion.button
+        key={phase === "click_reaction" ? `click-${clickActionNonce}` : "steady"}
         type="button"
         onClick={handleMascotClick}
         aria-label="Interact with Chibi Mascot"
