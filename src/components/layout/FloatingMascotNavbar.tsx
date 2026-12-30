@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { SPRING_NAV } from "@/lib/motion";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
+import { NavbarMascot } from "@/components/NavbarMascot";
+import { MASCOT_SPRITE_PATHS, useMotion } from "@/context/MotionContext";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home", href: "#home" },
@@ -15,34 +17,45 @@ const NAV_ITEMS = [
   { id: "contact", label: "Contact", href: "#contact" },
 ] as const;
 
-function GhostMascot({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 42 38"
-      fill="none"
-      aria-hidden="true"
-      className={cn(
-        "h-6 w-7 drop-shadow-[0_4px_10px_rgba(167,215,150,0.4)]",
-        className
-      )}
-    >
-      <path
-        d="M21 3C11.6 3 5 10.2 5 19.5V30.5C5 32.5 7.4 33.4 8.8 32L12 28.8L15.5 32.3C16.8 33.6 18.9 33.6 20.2 32.3L21 31.5L21.8 32.3C23.1 33.6 25.2 33.6 26.5 32.3L30 28.8L33.2 32C34.6 33.4 37 32.5 37 30.5V19.5C37 10.2 30.4 3 21 3Z"
-        fill="#F2F5F0"
-      />
-      <circle cx="15.5" cy="17.5" r="2.3" fill="#111C16" />
-      <circle cx="26.5" cy="17.5" r="2.3" fill="#111C16" />
-      <ellipse cx="11.8" cy="21" rx="2.4" ry="1.4" fill="#A7D796" fillOpacity="0.92" />
-      <ellipse cx="30.2" cy="21" rx="2.4" ry="1.4" fill="#A7D796" fillOpacity="0.92" />
-    </svg>
-  );
-}
-
 export function FloatingMascotNavbar() {
   const [activeId, setActiveId] = useState<string>("home");
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [clickNavNonce, setClickNavNonce] = useState<number>(0);
+  const [mascotX, setMascotX] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const navRef = useRef<HTMLElement>(null);
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+
   const { scrollTo, isLockedRef } = useSmoothScroll();
+  const { isMotionEnabled } = useMotion();
+
+  const activeIndex = Math.max(
+    0,
+    NAV_ITEMS.findIndex((item) => item.id === activeId)
+  );
+
+  // Measure horizontal center of active nav link dynamically (updates on active change & resize)
+  const measureActiveCenter = useCallback(() => {
+    const linkEl = linkRefs.current[activeIndex];
+    if (!linkEl) return;
+    setMascotX(linkEl.offsetLeft + linkEl.offsetWidth / 2);
+  }, [activeIndex]);
+
+  useEffect(() => {
+    measureActiveCenter();
+    const navEl = navRef.current;
+    if (!navEl) return;
+
+    const ro = new ResizeObserver(() => measureActiveCenter());
+    ro.observe(navEl);
+    window.addEventListener("resize", measureActiveCenter, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measureActiveCenter);
+    };
+  }, [measureActiveCenter]);
 
   useEffect(() => {
     let rafId = 0;
@@ -57,7 +70,6 @@ export function FloatingMascotNavbar() {
 
       if (isLockedRef.current) return;
 
-      // Top & bottom edge anchors
       if (scrollY < 40) {
         setActiveId("home");
         return;
@@ -69,7 +81,7 @@ export function FloatingMascotNavbar() {
         return;
       }
 
-      // Deterministic geometric ScrollSpy (works accurately regardless of tall sticky sections like 180vh Hero / 225vh About)
+      // Deterministic geometric ScrollSpy (works accurately regardless of tall sticky sections)
       const probeY = vh * 0.38;
       let currentId: string = "home";
 
@@ -108,6 +120,8 @@ export function FloatingMascotNavbar() {
   ) => {
     e.preventDefault();
     setActiveId(id);
+    setHoveredIndex(null);
+    setClickNavNonce((n) => n + 1);
     setMobileOpen(false);
     scrollTo(href);
   };
@@ -115,24 +129,40 @@ export function FloatingMascotNavbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 right-0 left-0 z-50 px-5 pt-5 pb-4 transition-all duration-500",
+        "fixed top-0 right-0 left-0 z-50 px-5 pt-7 pb-3.5 transition-all duration-500 md:pt-8",
         isScrolled
           ? "bg-gradient-to-b from-[#111C16]/90 via-[#111C16]/55 to-transparent backdrop-blur-[6px]"
           : "bg-transparent"
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between md:justify-center">
-        {/* Desktop Frameless Floating Text Navigation + Underline Glow + Ghost Mascot */}
+        {/* Desktop Frameless Floating Text Navigation + Animated Chibi Mascot + Underline Glow */}
         <nav
+          ref={navRef}
           aria-label="Navigasi utama"
-          className="hidden items-center gap-8 md:flex"
+          onMouseLeave={() => setHoveredIndex(null)}
+          className="relative hidden items-center gap-8 md:flex"
         >
-          {NAV_ITEMS.map((item) => {
+          {/* Animated 12-Sprite Chibi Mascot seated cleanly above the active link */}
+          <NavbarMascot
+            targetX={mascotX}
+            activeIndex={activeIndex}
+            hoveredIndex={hoveredIndex}
+            clickNavNonce={clickNavNonce}
+          />
+
+          {NAV_ITEMS.map((item, idx) => {
             const isActive = activeId === item.id;
             return (
               <a
                 key={item.id}
+                ref={(el) => {
+                  linkRefs.current[idx] = el;
+                }}
                 href={item.href}
+                onMouseEnter={() => setHoveredIndex(idx)}
+                onFocus={() => setHoveredIndex(idx)}
+                onBlur={() => setHoveredIndex(null)}
                 onClick={(e) => handleNavClick(e, item.id, item.href)}
                 className={cn(
                   "group relative flex min-h-[40px] items-center py-1.5 text-sm font-semibold tracking-wide transition-colors focus-visible:outline-none",
@@ -150,20 +180,11 @@ export function FloatingMascotNavbar() {
                   )}
                 />
                 {isActive && (
-                  <>
-                    <motion.span
-                      layoutId="nav-mascot"
-                      transition={SPRING_NAV}
-                      className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2"
-                    >
-                      <GhostMascot />
-                    </motion.span>
-                    <motion.span
-                      layoutId="nav-active-underline"
-                      transition={SPRING_NAV}
-                      className="underline-glow-bar absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-[#A7D796]"
-                    />
-                  </>
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={isMotionEnabled ? SPRING_NAV : { duration: 0 }}
+                    className="underline-glow-bar absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-[#A7D796]"
+                  />
                 )}
                 <span className="relative z-10">{item.label}</span>
               </a>
@@ -178,7 +199,17 @@ export function FloatingMascotNavbar() {
             onClick={(e) => handleNavClick(e, "home", "#home")}
             className="flex items-center gap-2"
           >
-            <GhostMascot className="h-6 w-7" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={
+                isMotionEnabled
+                  ? MASCOT_SPRITE_PATHS.idle
+                  : MASCOT_SPRITE_PATHS.sleepy_doze
+              }
+              alt=""
+              aria-hidden="true"
+              className="h-8 w-8 object-contain object-bottom drop-shadow-[0_2px_8px_rgba(167,215,150,0.35)]"
+            />
             <span className="font-display text-sm font-extrabold tracking-tight text-[#F2F5F0]">
               ZAIDAN
             </span>
@@ -189,7 +220,7 @@ export function FloatingMascotNavbar() {
               aria-expanded={mobileOpen}
               aria-label="Buka menu navigasi"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="flex h-10 w-10 items-center justify-center text-[#A7D796] cursor-pointer"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#A7D796]"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -215,13 +246,15 @@ export function FloatingMascotNavbar() {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.id, item.href)}
                   className={cn(
-                    "relative flex min-h-[44px] items-center justify-between px-2 py-2 text-sm font-semibold",
-                    isActive ? "text-[#A7D796]" : "text-[#A5B8AE] hover:text-[#F2F5F0]"
+                    "relative flex min-h-[44px] items-center justify-between px-3 text-sm font-semibold transition-colors",
+                    isActive
+                      ? "text-[#A7D796]"
+                      : "text-[#A5B8AE] hover:text-[#F2F5F0]"
                   )}
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="underline-glow-bar h-[2px] w-10 rounded-full bg-[#A7D796]" />
+                    <span className="underline-glow-bar h-[2px] w-8 rounded-full bg-[#A7D796]" />
                   )}
                 </a>
               );
