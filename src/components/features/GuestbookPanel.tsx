@@ -227,7 +227,7 @@ export function GuestbookPanel({ initialComments }: GuestbookPanelProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="group inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#A7D796]/35 bg-[#245A3D] px-5 py-2.5 text-sm font-semibold text-[#F2F5F0] transition-all duration-200 hover:border-[#A7D796]/60 hover:bg-[#2C6B49] hover:shadow-[0_8px_24px_rgba(36,90,61,0.45)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A7D796] disabled:opacity-55"
+            className="group inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#A7D796]/35 bg-[#245A3D] px-5 py-2.5 text-sm font-semibold text-[#F2F5F0] transition-all duration-200 hover:border-[#A7D796]/70 hover:bg-[#2C6B49] hover:shadow-[0_0_24px_rgba(167,215,150,0.45),0_8px_24px_rgba(36,90,61,0.5)] active:scale-[0.98] active:shadow-[0_0_34px_rgba(167,215,150,0.85)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A7D796] disabled:opacity-55"
           >
             <span>{submitting ? "Posting..." : "Post Note"}</span>
             {submitting ? (
