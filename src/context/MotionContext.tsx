@@ -130,7 +130,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         toggleMotion,
       }}
     >
-      <MotionConfig reducedMotion={isMotionEnabled ? "user" : "always"}>
+      <MotionConfig reducedMotion="user">
         {children}
       </MotionConfig>
     </MotionContext.Provider>

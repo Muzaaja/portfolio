@@ -18,6 +18,8 @@ export interface NavbarMascotProps {
   hoveredIndex: number | null;
   /** Incremented when navigation was triggered by an explicit link click (for celebration reaction) */
   clickNavNonce: number;
+  /** Shared horizontal glide duration (seconds) synced with the active underline highlight */
+  travelDuration: number;
 }
 
 const IDLE_REACTIONS: MascotSpriteKey[] = [
@@ -52,6 +54,7 @@ export function NavbarMascot({
   activeIndex,
   hoveredIndex,
   clickNavNonce,
+  travelDuration,
 }: NavbarMascotProps) {
   const { isMotionEnabled, mounted } = useMotion();
 
@@ -241,87 +244,76 @@ export function NavbarMascot({
     setFacingLeft(goingLeft);
 
     if (distance === 1) {
-      // Short Distance: Crouch (90ms) -> Parabolic Jump (380ms) -> Soft Land (160ms) -> Idle / Celebrate
-      setSprite("crouch_ready");
-      setPhase("crouch");
-      setMoveDuration(0);
+      // Short Distance: Instant takeoff synced 1:1 with active underline highlight (0ms lag)
+      const jumpMs = Math.round(travelDuration * 1000);
+      setSprite("jump_midair");
+      setPhase("jump");
+      setMoveDuration(travelDuration);
+      setXPos(targetX);
 
       scheduleTransition(() => {
-        setSprite("jump_midair");
-        setPhase("jump");
-        setMoveDuration(0.38);
-        setXPos(targetX);
+        setSprite("land_soft");
+        setPhase("land");
+        setMoveDuration(0);
 
         scheduleTransition(() => {
-          setSprite("land_soft");
-          setPhase("land");
-          setMoveDuration(0);
-
-          scheduleTransition(() => {
-            isTransitioningRef.current = false;
-            setFacingLeft(false);
-            if (wasExplicitClick) {
-              setSprite("excited");
-              setPhase("idle_reaction");
-              scheduleTransition(() => {
-                setSprite("idle");
-                setPhase("idle");
-              }, 750);
-            } else if (activeIndex === 0) {
-              setSprite("wave_hello");
-              setPhase("idle_reaction");
-              scheduleTransition(() => {
-                setSprite("idle");
-                setPhase("idle");
-              }, 1100);
-            } else {
+          isTransitioningRef.current = false;
+          setFacingLeft(false);
+          if (wasExplicitClick) {
+            setSprite("excited");
+            setPhase("idle_reaction");
+            scheduleTransition(() => {
               setSprite("idle");
               setPhase("idle");
-            }
-          }, 160);
-        }, 380);
-      }, 90);
+            }, 680);
+          } else if (activeIndex === 0) {
+            setSprite("wave_hello");
+            setPhase("idle_reaction");
+            scheduleTransition(() => {
+              setSprite("idle");
+              setPhase("idle");
+            }, 1000);
+          } else {
+            setSprite("idle");
+            setPhase("idle");
+          }
+        }, 140);
+      }, jumpMs);
     } else {
-      // Long Distance (2+ tabs): Crouch (80ms) -> Run Stride (460ms) -> Soft Land (160ms) -> Idle
-      setSprite("crouch_ready");
-      setPhase("crouch");
-      setMoveDuration(0);
-
-      const runMs = Math.min(550, 380 + distance * 42);
+      // Long Distance (2+ tabs): Instant run stride synced 1:1 with active underline highlight
+      const runMs = Math.round(travelDuration * 1000);
+      setSprite("run_stride");
+      setPhase("run");
+      setMoveDuration(travelDuration);
+      setXPos(targetX);
 
       scheduleTransition(() => {
-        setSprite("run_stride");
-        setPhase("run");
-        setMoveDuration(runMs / 1000);
-        setXPos(targetX);
+        setSprite("land_soft");
+        setPhase("land");
+        setMoveDuration(0);
 
         scheduleTransition(() => {
-          setSprite("land_soft");
-          setPhase("land");
-          setMoveDuration(0);
-
-          scheduleTransition(() => {
-            isTransitioningRef.current = false;
-            setFacingLeft(false);
-            if (wasExplicitClick) {
-              setSprite("excited");
-              setPhase("idle_reaction");
-              scheduleTransition(() => {
-                setSprite("idle");
-                setPhase("idle");
-              }, 750);
-            } else {
+          isTransitioningRef.current = false;
+          setFacingLeft(false);
+          if (wasExplicitClick) {
+            setSprite("excited");
+            setPhase("idle_reaction");
+            scheduleTransition(() => {
               setSprite("idle");
               setPhase("idle");
-            }
-          }, 160);
-        }, runMs);
-      }, 80);
+            }, 680);
+          } else {
+            setSprite("idle");
+            setPhase("idle");
+          }
+        }, 140);
+      }, runMs);
     }
   }, [
     activeIndex,
     targetX,
     clickNavNonce,
+    travelDuration,
     isMotionEnabled,
     clearTransitionTimers,
     clearIdleTimer,
@@ -376,11 +368,11 @@ export function NavbarMascot({
 
   const verticalTransition =
     phase === "jump"
-      ? { duration: 0.38, times: [0, 0.48, 1], ease: "easeInOut" as const }
+      ? { duration: Math.max(0.32, moveDuration), times: [0, 0.48, 1], ease: [0.22, 1, 0.36, 1] as const }
       : phase === "run"
-        ? { duration: Math.max(0.42, moveDuration), ease: "easeInOut" as const }
+        ? { duration: Math.max(0.4, moveDuration), ease: [0.22, 1, 0.36, 1] as const }
         : phase === "land"
-          ? { duration: 0.16, ease: "easeOut" as const }
+          ? { duration: 0.14, ease: "easeOut" as const }
           : phase === "click_reaction"
             ? { duration: 0.34, ease: "easeOut" as const }
             : { duration: 0.09, ease: "easeOut" as const };

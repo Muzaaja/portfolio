@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { SPRING_NAV } from "@/lib/motion";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
 import { NavbarMascot } from "@/components/NavbarMascot";
 import { MASCOT_SPRITE_PATHS, useMotion } from "@/context/MotionContext";
@@ -35,6 +34,16 @@ export function FloatingMascotNavbar() {
     0,
     NAV_ITEMS.findIndex((item) => item.id === activeId)
   );
+
+  // Track travel distance so mascot leap/stride and active highlight line share the exact same duration & easing
+  const prevActiveIndexRef = useRef<number>(activeIndex);
+  const travelDistance = Math.abs(activeIndex - prevActiveIndexRef.current);
+  const syncedTravelDuration =
+    travelDistance <= 1 ? 0.38 : Math.min(0.52, 0.36 + travelDistance * 0.045);
+
+  useEffect(() => {
+    prevActiveIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   // Measure horizontal center of active nav link dynamically (updates on active change & resize)
   const measureActiveCenter = useCallback(() => {
@@ -143,16 +152,18 @@ export function FloatingMascotNavbar() {
           onMouseLeave={() => setHoveredIndex(null)}
           className="relative hidden items-center gap-8 md:flex"
         >
-          {/* Animated 12-Sprite Chibi Mascot seated cleanly above the active link */}
+          {/* Animated 12-Sprite Chibi Mascot seated cleanly above the active link, synced 1:1 with highlight rhythm */}
           <NavbarMascot
             targetX={mascotX}
             activeIndex={activeIndex}
             hoveredIndex={hoveredIndex}
             clickNavNonce={clickNavNonce}
+            travelDuration={syncedTravelDuration}
           />
 
           {NAV_ITEMS.map((item, idx) => {
             const isActive = activeId === item.id;
+            const isHovered = hoveredIndex === idx && !isActive;
             return (
               <a
                 key={item.id}
@@ -179,10 +190,25 @@ export function FloatingMascotNavbar() {
                     isActive ? "opacity-100" : "opacity-0 group-hover:opacity-85"
                   )}
                 />
+                {/* Synchronized hover highlight line matching mascot point anticipation */}
+                {isHovered && (
+                  <motion.span
+                    layoutId="nav-hover-underline"
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="pointer-events-none absolute right-0 bottom-0 left-0 h-[1.5px] rounded-full bg-[#A7D796]/50 shadow-[0_0_10px_rgba(167,215,150,0.45)]"
+                  />
+                )}
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-underline"
-                    transition={isMotionEnabled ? SPRING_NAV : { duration: 0 }}
+                    transition={
+                      isMotionEnabled
+                        ? {
+                            duration: syncedTravelDuration,
+                            ease: [0.22, 1, 0.36, 1],
+                          }
+                        : { duration: 0.2, ease: "easeOut" }
+                    }
                     className="underline-glow-bar absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-[#A7D796]"
                   />
                 )}

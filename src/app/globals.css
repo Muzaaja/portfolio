@@ -245,17 +245,13 @@ textarea:focus::placeholder {
   }
 }
 
-[data-motion="reduced"] *,
-[data-motion="reduced"] *::before,
-[data-motion="reduced"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-  scroll-behavior: auto !important;
-}
-
+/* Lite / Performance Mode (MotionToggle OFF): disable heavy decorative effects while keeping clean UI transitions intact */
 [data-motion="reduced"] .click-light-burst {
   display: none !important;
+}
+
+[data-motion="reduced"] .animate-mascot-bob {
+  animation: none !important;
 }
 
 /* Subtle breathing bob for Chibi Navbar Mascot idle state */

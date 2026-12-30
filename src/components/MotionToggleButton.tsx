@@ -73,7 +73,7 @@ export function MotionToggleButton({
     // Mobile tap feedback toast (1.6s)
     if (typeof window !== "undefined" && window.innerWidth < 768) {
       setMobileToast(
-        nextState ? "✨ Animations enabled" : "💤 Reduced motion active"
+        nextState ? "✨ Interactive effects enabled" : "💤 Lite mode (clean & fast)"
       );
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
@@ -86,12 +86,12 @@ export function MotionToggleButton({
 
   const showDesktopTooltip = hovered || focused;
   const tooltipText = isMotionEnabled
-    ? "Animations: ON • Click to rest"
-    : "Animations: OFF • Click to wake up";
+    ? "Effects: ON • Click for Lite mode"
+    : "Lite Mode • Click to enable effects";
 
   const ariaLabel = isMotionEnabled
-    ? "Animations enabled. Click to switch to reduced motion mode."
-    : "Reduced motion mode active. Click to enable animations.";
+    ? "Interactive effects enabled. Click to switch to lightweight performance mode."
+    : "Lightweight performance mode active. Click to enable interactive effects.";
 
   const isInlineHeader = mobileVariant === "inline-header";
 
