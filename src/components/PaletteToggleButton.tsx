@@ -75,8 +75,8 @@ export function PaletteToggleButton({
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const isDesktop = vw >= 768;
-    const btnW = isDesktop ? 78 : 70; // includes mobile pill padding
-    const btnH = isDesktop ? 70 : 64;
+    const btnW = isDesktop ? 78 : 62;
+    const btnH = isDesktop ? 70 : 56;
     const edgePad = isDesktop ? 24 : 16;
     const topSafe = isDesktop ? 76 : 68;
     const bottomSafe = isDesktop ? 24 : 20;
@@ -219,9 +219,9 @@ export function PaletteToggleButton({
 
     const { minX, maxX, minY, maxY } = getGeometry();
     const padMinX = 16;
-    const padMaxX = Math.max(16, window.innerWidth - (window.innerWidth >= 768 ? 78 : 70) - 16);
+    const padMaxX = Math.max(16, window.innerWidth - (window.innerWidth >= 768 ? 78 : 62) - 16);
     const padMinY = 16;
-    const padMaxY = Math.max(16, window.innerHeight - (window.innerWidth >= 768 ? 70 : 64) - 16);
+    const padMaxY = Math.max(16, window.innerHeight - (window.innerWidth >= 768 ? 70 : 56) - 16);
 
     const nextX = clamp(ds.startX + dx, Math.min(minX, padMinX), Math.max(maxX, padMaxX));
     const nextY = clamp(ds.startY + dy, Math.min(minY, padMinY), Math.max(maxY, padMaxY));
@@ -392,8 +392,8 @@ export function PaletteToggleButton({
         className={cn(
           "group relative block touch-none select-none transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A7D796]",
           isDragging ? "cursor-grabbing" : "cursor-grab",
-          // Mobile subtle translucent pill vs Desktop completely frameless
-          "rounded-2xl border border-white/10 bg-black/30 p-1.5 shadow-lg backdrop-blur-md md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none",
+          // Completely frameless on both mobile and desktop
+          "rounded-none border-0 bg-transparent p-0 shadow-none backdrop-blur-none",
           // Mobile scroll-aware auto-dim
           isMobileScrolling && !isDragging && mobileVariant === "floating"
             ? "scale-90 opacity-40 md:scale-100 md:opacity-100"
@@ -412,7 +412,7 @@ export function PaletteToggleButton({
               : undefined
           }
           transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-          className="relative block aspect-[969/869] w-[58px] md:w-[78px]"
+          className="relative block aspect-[969/869] w-[62px] md:w-[78px]"
         >
           {/* 1. Awake State */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
