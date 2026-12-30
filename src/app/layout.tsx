@@ -4,7 +4,7 @@ import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { FolderTransitionProvider } from "@/components/FolderTransitionProvider";
 import { ButtonGlowPulse } from "@/components/ui/ButtonGlowPulse";
 import { MotionProvider } from "@/context/MotionContext";
-import { MotionToggleButton } from "@/components/MotionToggleButton";
+import { PaletteToggleButton } from "@/components/PaletteToggleButton";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ export default function RootLayout({
           <SmoothScrollProvider>
             <FolderTransitionProvider>{children}</FolderTransitionProvider>
           </SmoothScrollProvider>
-          <MotionToggleButton />
+          <PaletteToggleButton />
         </MotionProvider>
         <Toaster
           position="bottom-right"

@@ -30,6 +30,7 @@ export const MASCOT_SPRITE_PATHS = {
 export const MASCOT_TOGGLE_PATHS = {
   awake: "/assets/mascot/toggle/toggle_awake.png",
   sleep: "/assets/mascot/toggle/toggle_sleep.png",
+  drag: "/assets/mascot/toggle/toggle_drag.png",
 } as const;
 
 export type MascotSpriteKey = keyof typeof MASCOT_SPRITE_PATHS;

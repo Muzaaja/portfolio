@@ -64,6 +64,7 @@ export function FloatingMascotNavbar() {
     const ro = new ResizeObserver(() => measureAllTabCenters());
     ro.observe(navEl);
     window.addEventListener("resize", measureAllTabCenters, { passive: true });
+    document.fonts?.ready.then(() => measureAllTabCenters());
     return () => {
       ro.disconnect();
       window.removeEventListener("resize", measureAllTabCenters);
