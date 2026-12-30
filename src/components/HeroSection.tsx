@@ -221,146 +221,159 @@ export function HeroSection() {
   }, []);
 
   // Minimal scale (scale-100 on mobile, md:scale-[1.03] on desktop for mouse parallax safety)
-  // with bottom-favoring alignment so the grassy boulders & seated person at the bottom stay 100% intact at scroll=0
   const sharedImgClass =
-    "pointer-events-none absolute inset-0 h-full w-full scale-100 object-cover object-[50%_68%] select-none will-change-transform md:scale-[1.03] md:object-[50%_62%]";
+    "pointer-events-none absolute inset-0 h-full w-full scale-100 object-cover object-[50%_62%] select-none will-change-transform md:scale-[1.03] md:object-[50%_62%]";
 
   return (
     <section
       id="home"
       ref={sectionRef}
       aria-label="Welcome to my portfolio"
-      className="relative h-[180vh] w-full bg-[#111C16]"
+      className="relative h-[165vh] w-full bg-[#111C16] md:h-[180vh]"
     >
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#111C16]">
-        {/* LAYER 1 (z-0): 4K Background Sunrise, Ocean Waves & Dark Sandy Shore */}
-        <div
-          ref={layer1ScrollRef}
-          className="pointer-events-none absolute inset-0 z-0 will-change-transform"
-        >
+      <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[#111C16]">
+        {/* Mobile wide-angle frame (62svh) prevents extreme portrait cropping while desktop remains full 100svh */}
+        <div className="relative h-[62svh] w-full overflow-hidden sm:h-[74svh] md:h-full">
+          {/* LAYER 1 (z-0): 4K Background Sunrise, Ocean Waves & Dark Sandy Shore */}
           <div
-            ref={layer1MouseRef}
-            className="relative h-full w-full will-change-transform"
+            ref={layer1ScrollRef}
+            className="pointer-events-none absolute inset-0 z-0 will-change-transform"
           >
-            <Image
-              src="/images/hero/layer-1-bg-sunrise-ocean.jpg"
-              alt="Coastal sunrise over ocean waves framed by natural sea cliffs"
-              fill
-              priority
-              unoptimized
-              loading="eager"
-              sizes="100vw"
-              className={sharedImgClass}
-            />
+            <div
+              ref={layer1MouseRef}
+              className="relative h-full w-full will-change-transform"
+            >
+              <Image
+                src="/images/hero/layer-1-bg-sunrise-ocean.jpg"
+                alt="Coastal sunrise over ocean waves framed by natural sea cliffs"
+                fill
+                priority
+                unoptimized
+                loading="eager"
+                sizes="100vw"
+                className={sharedImgClass}
+              />
+            </div>
           </div>
-        </div>
 
-        {/* HERO TYPOGRAPHY LAYER (z-10): Emerges smoothly on downward scroll in the upper twilight sky */}
-        <div
-          ref={typoScrollRef}
-          style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-x-0 top-[22%] z-10 flex justify-center px-5 will-change-transform sm:top-[23%]"
-        >
+          {/* HERO TYPOGRAPHY LAYER (z-10): Emerges smoothly on downward scroll in the upper twilight sky */}
           <div
-            ref={typoMouseRef}
-            className="flex flex-col items-center text-center select-none will-change-transform"
+            ref={typoScrollRef}
+            style={{ opacity: 0 }}
+            className="pointer-events-none absolute inset-x-0 top-[20%] z-10 flex justify-center px-5 will-change-transform sm:top-[22%] md:top-[23%]"
           >
-            <h1 className="flex flex-col items-center">
-              <span className="font-sans text-[13px] font-semibold tracking-[0.35em] text-[#F2F5F0]/90 uppercase drop-shadow-[0_4px_16px_rgba(17,28,22,0.65)] sm:text-[15px] md:text-[16px]">
-                WELCOME TO MY
-              </span>
-              <span className="mt-1.5 font-display text-[clamp(3.2rem,9vw,8.2rem)] leading-[0.95] font-extrabold tracking-[-0.02em] text-[#F2F5F0] drop-shadow-[0_12px_32px_rgba(17,28,22,0.6)]">
-                PORTFOLIO
-              </span>
-            </h1>
+            <div
+              ref={typoMouseRef}
+              className="flex flex-col items-center text-center select-none will-change-transform"
+            >
+              <h1 className="flex flex-col items-center">
+                <span className="font-sans text-[11px] font-semibold tracking-[0.32em] text-[#F2F5F0]/90 uppercase drop-shadow-[0_4px_16px_rgba(17,28,22,0.65)] sm:text-[14px] md:text-[16px] md:tracking-[0.35em]">
+                  WELCOME TO MY
+                </span>
+                <span className="mt-1 font-display text-[clamp(2.4rem,10.5vw,8.2rem)] leading-[0.95] font-extrabold tracking-[-0.02em] text-[#F2F5F0] drop-shadow-[0_12px_32px_rgba(17,28,22,0.6)] sm:mt-1.5">
+                  PORTFOLIO
+                </span>
+              </h1>
+            </div>
           </div>
-        </div>
 
-        {/* LAYER 2 (z-20): 4K Midground Seated Subject & Rocky Grassy Bottom Cliff Ledge */}
-        <div
-          ref={layer2ScrollRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 will-change-transform"
-        >
+          {/* LAYER 2 (z-20): 4K Midground Seated Subject & Rocky Grassy Bottom Cliff Ledge */}
           <div
-            ref={layer2MouseRef}
-            className="relative h-full w-full will-change-transform"
+            ref={layer2ScrollRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 will-change-transform"
           >
-            <Image
-              src="/images/hero/layer-2-mid-subject-ledge.png"
-              alt=""
-              fill
-              priority
-              unoptimized
-              loading="eager"
-              sizes="100vw"
-              className={sharedImgClass}
-            />
+            <div
+              ref={layer2MouseRef}
+              className="relative h-full w-full will-change-transform"
+            >
+              <Image
+                src="/images/hero/layer-2-mid-subject-ledge.png"
+                alt=""
+                fill
+                priority
+                unoptimized
+                loading="eager"
+                sizes="100vw"
+                className={sharedImgClass}
+              />
+            </div>
           </div>
-        </div>
 
-        {/* LAYER 3 (z-30): 4K Foreground Left Cliff & Overhanging Canopy (Splits Left on Scroll) */}
-        <div
-          ref={layer3LeftScrollRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-30 origin-center will-change-transform"
-        >
+          {/* LAYER 3 (z-30): 4K Foreground Left Cliff & Overhanging Canopy (Splits Left on Scroll) */}
           <div
-            ref={layer3LeftMouseRef}
-            className="relative h-full w-full will-change-transform"
+            ref={layer3LeftScrollRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-30 origin-center will-change-transform"
           >
-            <Image
-              src="/images/hero/layer-3-fg-left-cliff.png"
-              alt=""
-              fill
-              priority
-              unoptimized
-              loading="eager"
-              sizes="100vw"
-              className={sharedImgClass}
-            />
+            <div
+              ref={layer3LeftMouseRef}
+              className="relative h-full w-full will-change-transform"
+            >
+              <Image
+                src="/images/hero/layer-3-fg-left-cliff.png"
+                alt=""
+                fill
+                priority
+                unoptimized
+                loading="eager"
+                sizes="100vw"
+                className={sharedImgClass}
+              />
+            </div>
           </div>
-        </div>
 
-        {/* LAYER 4 (z-30): 4K Foreground Right Cliff & Pandan Trees (Splits Right on Scroll) */}
-        <div
-          ref={layer4RightScrollRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-30 origin-center will-change-transform"
-        >
+          {/* LAYER 4 (z-30): 4K Foreground Right Cliff & Pandan Trees (Splits Right on Scroll) */}
           <div
-            ref={layer4RightMouseRef}
-            className="relative h-full w-full will-change-transform"
+            ref={layer4RightScrollRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-30 origin-center will-change-transform"
           >
-            <Image
-              src="/images/hero/layer-4-fg-right-cliff.png"
-              alt=""
-              fill
-              priority
-              unoptimized
-              loading="eager"
-              sizes="100vw"
-              className={sharedImgClass}
-            />
+            <div
+              ref={layer4RightMouseRef}
+              className="relative h-full w-full will-change-transform"
+            >
+              <Image
+                src="/images/hero/layer-4-fg-right-cliff.png"
+                alt=""
+                fill
+                priority
+                unoptimized
+                loading="eager"
+                sizes="100vw"
+                className={sharedImgClass}
+              />
+            </div>
           </div>
+
+          {/* Mobile-only top & bottom soft feather so the 62svh wide-angle stage melts invisibly into #111C16 */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 -top-px z-40 h-20 bg-gradient-to-b from-[#111C16] via-[#111C16]/55 to-transparent md:hidden"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 -bottom-px z-40 h-20 bg-gradient-to-t from-[#111C16] via-[#111C16]/55 to-transparent md:hidden"
+          />
+
+          {/* Desktop subtle top whisper for navbar contrast */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-40 hidden h-20 bg-gradient-to-b from-black/25 to-transparent md:block"
+          />
+
+          {/* Scroll-only bottom-edge feather (opacity 0 at top -> feathers rim smoothly before unpinning into About) */}
+          <div
+            ref={bottomFeatherRef}
+            aria-hidden="true"
+            style={{
+              opacity: 0,
+              background:
+                "linear-gradient(to top, #111C16 0%, #111C16 14%, rgba(17, 28, 22, 0.9) 30%, rgba(17, 28, 22, 0.62) 52%, rgba(17, 28, 22, 0.28) 76%, rgba(17, 28, 22, 0) 100%)",
+            }}
+            className="pointer-events-none absolute inset-x-0 -bottom-1 z-40 h-[28vh]"
+          />
         </div>
-
-        {/* SCROLL-ONLY SEAMLESS BOTTOM-EDGE FEATHER (opacity 0 at top -> smoothly feathers only the bottom rim before unpinning into AboutSection) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-40 h-20 bg-gradient-to-b from-black/25 to-transparent"
-        />
-
-        <div
-          ref={bottomFeatherRef}
-          aria-hidden="true"
-          style={{
-            opacity: 0,
-            background:
-              "linear-gradient(to top, #111C16 0%, #111C16 14%, rgba(17, 28, 22, 0.9) 30%, rgba(17, 28, 22, 0.62) 52%, rgba(17, 28, 22, 0.28) 76%, rgba(17, 28, 22, 0) 100%)",
-          }}
-          className="pointer-events-none absolute inset-x-0 -bottom-1 z-40 h-[28vh]"
-        />
       </div>
     </section>
   );

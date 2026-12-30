@@ -544,19 +544,21 @@ export function AboutSection({ onOpenCv }: AboutSectionProps) {
               />
             </div>
 
-            {/* Portrait with bottom fade */}
-            <div className="relative mt-8 flex justify-center overflow-hidden">
+            {/* Portrait with pure alpha mask fade (ZERO dark rectangle box seam on mobile) */}
+            <div
+              style={{
+                maskImage: "linear-gradient(to top, transparent 0%, black 22%, black 100%)",
+                WebkitMaskImage: "linear-gradient(to top, transparent 0%, black 22%, black 100%)",
+              }}
+              className="relative mt-6 flex justify-center overflow-hidden"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={ABOUT_DATA.portraits.intro}
                 alt={ABOUT_DATA.portraits.introAlt}
                 loading="lazy"
                 decoding="async"
-                className="pointer-events-none h-[48vh] max-h-[460px] w-auto object-contain object-bottom select-none sm:h-[54vh]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#111C16] via-[#111C16]/75 to-transparent"
+                className="pointer-events-none h-[46vh] max-h-[440px] w-auto object-contain object-bottom select-none sm:h-[52vh]"
               />
             </div>
           </div>
@@ -604,13 +606,17 @@ export function AboutSection({ onOpenCv }: AboutSectionProps) {
                 ))}
               </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 border-t border-[#F2F5F0]/10 pt-5 sm:grid-cols-3">
+              {/* Cleanly partitioned frameless key-value metadata rows on mobile */}
+              <div className="mt-7 grid grid-cols-1 divide-y divide-[#F2F5F0]/10 border-y border-[#F2F5F0]/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:border-b-0 sm:pt-5">
                 {ABOUT_DATA.detail.infoGrid.map((item) => (
-                  <div key={item.label}>
-                    <p className="font-mono text-[10px] font-medium tracking-[0.14em] text-[#A7D796]/85 uppercase">
+                  <div
+                    key={item.label}
+                    className="flex items-baseline justify-between gap-4 py-3.5 sm:flex-col sm:justify-start sm:gap-1.5 sm:px-5 sm:py-0 sm:first:pl-0 sm:last:pr-0"
+                  >
+                    <p className="shrink-0 font-mono text-[10px] font-medium tracking-[0.14em] text-[#A7D796]/85 uppercase">
                       {item.label}
                     </p>
-                    <p className="mt-1.5 text-sm leading-snug font-medium text-[#F2F5F0]/92">
+                    <p className="text-right text-sm leading-snug font-medium text-[#F2F5F0]/92 sm:text-left">
                       {item.value}
                     </p>
                   </div>

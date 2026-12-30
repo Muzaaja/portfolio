@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronsUp, Mail, MapPin, Phone } from "lucide-react";
 import { CoastalFooterRidge } from "@/components/CoastalFooterRidge";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
 
@@ -120,13 +120,13 @@ export function Footer({ ridgeImageSrc }: FooterProps) {
               type="button"
               onClick={handleBackToTop}
               aria-label="Back to top"
-              className="group inline-flex cursor-pointer items-center gap-1.5 font-medium text-[#F2F5F0]/70 transition-colors hover:text-[#A7D796] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A7D796]"
+              className="group inline-flex cursor-pointer flex-col items-center gap-1 font-medium text-[#F2F5F0]/70 transition-colors hover:text-[#A7D796] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A7D796]"
             >
-              <span>Back to top</span>
-              <ArrowUp
+              <ChevronsUp
                 aria-hidden="true"
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5"
+                className="h-4 w-4 text-[#A7D796] transition-transform duration-300 group-hover:-translate-y-1"
               />
+              <span>Back to top</span>
             </button>
           </div>
         </div>

@@ -168,7 +168,6 @@ export function ExperienceSection() {
   const vinylFilterId = `exp-vinyl-${uid}`;
 
   const sectionRef = useRef<HTMLElement>(null);
-  const mobileTrayRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -254,7 +253,73 @@ export function ExperienceSection() {
         </defs>
       </svg>
 
-      {/* Desktop Open-Canvas Draggable Stickers Layer (z-30, >= 1280px, above SandBrushOverlay) */}
+      {/* Mobile & Tablet (< 1280px) Integrated Ambient Floating Stickers inside the SAME Experience section */}
+      <div
+        aria-label="Draggable technology stickers"
+        className="pointer-events-none absolute inset-0 z-10 xl:hidden"
+      >
+        {EXPERIENCE_STICKERS.map((spec, idx) => {
+          const Icon = STICKER_ICON_MAP[spec.id];
+          const mobileSize = Math.round(spec.size * 0.56);
+          const edgeOffset = spec.xPercent > 10 ? 2 : 3.5;
+
+          return (
+            <motion.div
+              key={`mob-ambient-${spec.id}`}
+              drag
+              dragConstraints={sectionRef}
+              dragElastic={0.12}
+              dragMomentum={true}
+              dragTransition={{
+                bounceStiffness: 300,
+                bounceDamping: 26,
+                power: 0.18,
+                timeConstant: 180,
+              }}
+              initial={{ rotate: spec.rotate, opacity: 0.32 }}
+              whileTap={{ scale: 1.2, opacity: 1, zIndex: 40 }}
+              whileDrag={{ scale: 1.22, opacity: 1, zIndex: 40 }}
+              onPointerDown={() => bringStickerToFront(spec.id)}
+              style={{
+                top: `${Math.min(92, Math.max(8, spec.yPercent))}%`,
+                ...(spec.side === "left"
+                  ? { left: `${edgeOffset}%` }
+                  : { right: `${edgeOffset}%` }),
+                zIndex: stickerZ[spec.id] ?? 10,
+              }}
+              aria-label={spec.name}
+              className="pointer-events-auto absolute -translate-y-1/2 touch-none p-1.5 select-none"
+            >
+              <motion.div
+                animate={
+                  reducedMotion
+                    ? undefined
+                    : {
+                        y: [0, idx % 2 === 0 ? -7 : 7, 0],
+                        rotate: [0, idx % 2 === 0 ? 4 : -4, 0],
+                      }
+                }
+                transition={{
+                  duration: 6 + (idx % 4) * 1.1,
+                  repeat: Infinity,
+                  repeatType: "mirror",
+                  ease: "easeInOut",
+                }}
+              >
+                <Icon
+                  size={mobileSize}
+                  color={spec.color}
+                  aria-hidden="true"
+                  style={{ filter: `url(#${vinylFilterId})` }}
+                  className="block overflow-visible"
+                />
+              </motion.div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Desktop Open-Canvas Draggable Stickers Layer (z-30, >= 1280px, above SandIndentCanvas) */}
       <div
         aria-label="Draggable technology stickers"
         className="pointer-events-none absolute inset-0 z-30 hidden xl:block"
@@ -364,26 +429,6 @@ export function ExperienceSection() {
             );
           })}
         </ol>
-
-        {/* Tablet & Mobile (< 1280px) Open Sticker Canvas Below Timeline */}
-        <div
-          ref={mobileTrayRef}
-          aria-label="Draggable technology stickers"
-          className="relative mt-14 flex min-h-[260px] w-full flex-wrap items-center justify-center gap-5 overflow-hidden py-4 xl:hidden"
-        >
-          {EXPERIENCE_STICKERS.map((spec, idx) => (
-            <DraggableSticker
-              key={`mobile-${spec.id}`}
-              spec={spec}
-              index={idx}
-              filterId={vinylFilterId}
-              constraintsRef={mobileTrayRef}
-              zIndex={stickerZ[spec.id] ?? 20}
-              onBringToFront={bringStickerToFront}
-              reducedMotion={reducedMotion}
-            />
-          ))}
-        </div>
       </div>
     </section>
   );
