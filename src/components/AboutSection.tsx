@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ABOUT_DATA, type AboutSocialLink, type AboutSocialPlatform } from "@/data/about";
 import { MOTION_TRANSITION } from "@/lib/motion";
+import { useMotion } from "@/context/MotionContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -125,6 +126,7 @@ function FramelessCvLink({
  * - State 2 (0.35 -> 0.85): Character glides left & morphs pose while Detailed About Panel reveals on the right
  */
 export function AboutSection({ onOpenCv }: AboutSectionProps) {
+  const { isMotionEnabled } = useMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
   const leftIntroRef = useRef<HTMLDivElement>(null);
@@ -171,7 +173,7 @@ export function AboutSection({ onOpenCv }: AboutSectionProps) {
             reduceMotion: boolean;
           };
 
-          if (!isDesktop || reduceMotion) {
+          if (!isDesktop || reduceMotion || !isMotionEnabled) {
             return;
           }
 
@@ -310,9 +312,9 @@ export function AboutSection({ onOpenCv }: AboutSectionProps) {
     }, sectionEl);
 
     return () => ctx.revert();
-  }, []);
+  }, [isMotionEnabled]);
 
-  const showStaticReducedDesktop = reducedMotion;
+  const showStaticReducedDesktop = reducedMotion || !isMotionEnabled;
 
   return (
     <section

@@ -235,7 +235,7 @@ textarea:focus::placeholder {
   animation: click-light-burst-anim 640ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Reduced Motion Guardrail */
+/* Reduced Motion Guardrail (system prefers-reduced-motion OR user MotionToggle OFF) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -243,4 +243,31 @@ textarea:focus::placeholder {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+[data-motion="reduced"] .click-light-burst {
+  display: none !important;
+}
+
+/* Subtle breathing bob for Chibi Navbar Mascot idle state */
+@keyframes mascot-idle-bob {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2px) scaleY(1.015);
+  }
+}
+
+.animate-mascot-bob {
+  animation: mascot-idle-bob 2.8s ease-in-out infinite;
 }

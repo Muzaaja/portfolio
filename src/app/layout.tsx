@@ -3,6 +3,8 @@ import { Toaster } from "sonner";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { FolderTransitionProvider } from "@/components/FolderTransitionProvider";
 import { ButtonGlowPulse } from "@/components/ui/ButtonGlowPulse";
+import { MotionProvider } from "@/context/MotionContext";
+import { MotionToggleButton } from "@/components/MotionToggleButton";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -38,10 +40,13 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[#111C16] text-[#F2F5F0] antialiased selection:bg-[#A7D796]/30">
-        <ButtonGlowPulse />
-        <SmoothScrollProvider>
-          <FolderTransitionProvider>{children}</FolderTransitionProvider>
-        </SmoothScrollProvider>
+        <MotionProvider>
+          <ButtonGlowPulse />
+          <SmoothScrollProvider>
+            <FolderTransitionProvider>{children}</FolderTransitionProvider>
+          </SmoothScrollProvider>
+          <MotionToggleButton />
+        </MotionProvider>
         <Toaster
           position="bottom-right"
           theme="dark"

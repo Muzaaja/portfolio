@@ -11,6 +11,7 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
+import { useMotion } from "@/context/MotionContext";
 
 export interface FolderOriginRect {
   left: number;
@@ -90,6 +91,7 @@ interface ActiveTransitionState {
 export function FolderTransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const { isMotionEnabled } = useMotion();
   const [state, setState] = useState<ActiveTransitionState | null>(null);
 
   const navTimerRef = useRef<number | null>(null);
@@ -133,8 +135,9 @@ export function FolderTransitionProvider({ children }: { children: ReactNode }) 
       clearAllTimers();
 
       const reduceMotion =
-        typeof window !== "undefined" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        !isMotionEnabled ||
+        (typeof window !== "undefined" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
       const originX = originRect.left + originRect.width / 2;
       const originY = originRect.top + originRect.height / 2;
@@ -187,7 +190,7 @@ export function FolderTransitionProvider({ children }: { children: ReactNode }) 
         }, 420);
       }, 1150);
     },
-    [clearAllTimers, router, state]
+    [clearAllTimers, isMotionEnabled, router, state]
   );
 
   const vw = typeof window !== "undefined" ? window.innerWidth : 1440;

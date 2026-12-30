@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useMotion } from "@/context/MotionContext";
 
 export type SandIndentAccent = "sage" | "sand";
 
@@ -114,6 +115,7 @@ export function SandIndentCanvas({
   className,
 }: SandIndentCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { isMotionEnabled } = useMotion();
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -124,8 +126,10 @@ export function SandIndentCanvas({
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  const isDisabled = reducedMotion || !isMotionEnabled;
+
   useEffect(() => {
-    if (reducedMotion) return;
+    if (isDisabled) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -547,9 +551,9 @@ export function SandIndentCanvas({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", syncSize);
     };
-  }, [indentRadius, indentDepth, healSpeed, grainOpacity, accentTint, reducedMotion]);
+  }, [indentRadius, indentDepth, healSpeed, grainOpacity, accentTint, isDisabled]);
 
-  if (reducedMotion) return null;
+  if (isDisabled) return null;
 
   return (
     <canvas

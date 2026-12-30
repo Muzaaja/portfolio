@@ -12,6 +12,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { isFinePointer, isReducedMotion } from "@/lib/motion";
+import { useMotion } from "@/context/MotionContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,9 +51,10 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
   const isLockedRef = useRef(false);
   const lockTimerRef = useRef<number | null>(null);
+  const { isMotionEnabled } = useMotion();
 
   useEffect(() => {
-    if (isReducedMotion() || !isFinePointer()) return;
+    if (!isMotionEnabled || isReducedMotion() || !isFinePointer()) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -75,7 +77,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [isMotionEnabled]);
 
   const scrollTo = useCallback(
     (target: string | number | HTMLElement, onComplete?: () => void) => {

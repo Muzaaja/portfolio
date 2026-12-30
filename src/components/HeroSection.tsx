@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useMotion } from "@/context/MotionContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +20,7 @@ gsap.registerPlugin(ScrollTrigger);
  * - z-[45] : Deep-scroll atmospheric Matte Evergreen (#111C16) dissolve veil for 100% invisible transition into About
  */
 export function HeroSection() {
+  const { isMotionEnabled } = useMotion();
   const sectionRef = useRef<HTMLElement>(null);
 
   // Outer wrappers controlled exclusively by GSAP ScrollTrigger
@@ -58,8 +60,8 @@ export function HeroSection() {
             reduceMotion: boolean;
           };
 
-          // Static accessible composition for reduced-motion preference
-          if (reduceMotion) {
+          // Static accessible composition for reduced-motion preference or MotionToggle OFF
+          if (reduceMotion || !isMotionEnabled) {
             gsap.set(
               [
                 layer1ScrollRef.current,
@@ -218,7 +220,7 @@ export function HeroSection() {
     }, sectionEl);
 
     return () => ctx.revert();
-  }, []);
+  }, [isMotionEnabled]);
 
   // Minimal scale (scale-100 on mobile, md:scale-[1.03] on desktop for mouse parallax safety)
   const sharedImgClass =

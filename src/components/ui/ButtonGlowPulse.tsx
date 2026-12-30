@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect } from "react";
+import { useMotion } from "@/context/MotionContext";
 
 /**
  * Global Radiant Click Light-Burst for All Buttons & Interactive Links
  *
- * Emits a soft, GPU-composited radial sage-white light halo at the exact pointer
- * coordinate whenever the user clicks any enabled <button> or <a>, then cleans up
- * automatically after 540ms. Disabled cleanly under prefers-reduced-motion.
+ * Emits a soft, GPU-composited vertical aurora light beam at the exact pointer
+ * coordinate whenever the user clicks any enabled <button>, <a>, <input>, or <textarea>.
+ * Automatically disabled when MotionToggle is OFF or under prefers-reduced-motion.
  */
 export function ButtonGlowPulse() {
+  const { isMotionEnabled } = useMotion();
+
   useEffect(() => {
+    if (!isMotionEnabled) return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const onPointerDown = (e: PointerEvent) => {
@@ -39,7 +43,7 @@ export function ButtonGlowPulse() {
     return () => {
       window.removeEventListener("pointerdown", onPointerDown);
     };
-  }, []);
+  }, [isMotionEnabled]);
 
   return null;
 }

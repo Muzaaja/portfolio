@@ -24,6 +24,7 @@ import {
   type TechStickerId,
 } from "@/data/experience";
 import { cn } from "@/lib/cn";
+import { useMotion } from "@/context/MotionContext";
 
 const STICKER_ICON_MAP: Record<TechStickerId, IconType> = {
   react: SiReact,
@@ -164,6 +165,7 @@ function DraggableSticker({
  * - Sides z-20: 12 draggable die-cut vinyl brand stickers (Framer Motion drag-only, zero gravity, stays where dropped).
  */
 export function ExperienceSection() {
+  const { isMotionEnabled } = useMotion();
   const uid = useId().replace(/:/g, "");
   const vinylFilterId = `exp-vinyl-${uid}`;
 
@@ -225,6 +227,7 @@ export function ExperienceSection() {
   }, []);
 
   const highlightedIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
+  const effectiveReducedMotion = reducedMotion || !isMotionEnabled;
 
   return (
     <section
@@ -292,7 +295,7 @@ export function ExperienceSection() {
             >
               <motion.div
                 animate={
-                  reducedMotion
+                  effectiveReducedMotion
                     ? undefined
                     : {
                         y: [0, idx % 2 === 0 ? -7 : 7, 0],
@@ -333,7 +336,7 @@ export function ExperienceSection() {
             constraintsRef={sectionRef}
             zIndex={stickerZ[spec.id] ?? 30}
             onBringToFront={bringStickerToFront}
-            reducedMotion={reducedMotion}
+            reducedMotion={effectiveReducedMotion}
             desktopPositioned
           />
         ))}
